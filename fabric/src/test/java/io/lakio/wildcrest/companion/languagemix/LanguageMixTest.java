@@ -1,6 +1,7 @@
 package io.lakio.wildcrest.companion.languagemix;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -99,6 +100,29 @@ class LanguageMixTest {
         assertEquals("Plaines", table.get("biome.minecraft.plains"));
         assertEquals(Map.of("pokemon", 1, "places", 2), replaced);
         assertEquals(List.of("fr_fr"), languagesRead);
+    }
+
+    @Test
+    void aTextReadTwiceCountsOnceAndKeepsTheLastWords() {
+        Map<String, String> table = englishTable();
+        Map<String, Integer> replaced = LanguageMix.apply(table, RULES, Map.of("pokemon", "fr_fr"), "en_us", (language, consumer) -> {
+            consumer.accept("cobblemon", "cobblemon.species.meowth.name", "Miaouss, from the mod");
+            consumer.accept("cobblemon", "cobblemon.species.meowth.name", "Miaouss, from a pack above");
+        });
+
+        assertEquals("Miaouss, from a pack above", table.get("cobblemon.species.meowth.name"));
+        assertEquals(Map.of("pokemon", 1), replaced);
+    }
+
+    @Test
+    void aReadThatFailsLeavesTheTableAsItWas() {
+        Map<String, String> table = englishTable();
+        assertThrows(IllegalStateException.class, () -> LanguageMix.apply(table, RULES, Map.of("pokemon", "fr_fr"), "en_us", (language, consumer) -> {
+            consumer.accept("cobblemon", "cobblemon.species.meowth.name", "Miaouss");
+            throw new IllegalStateException("the rules ran away");
+        }));
+
+        assertEquals(englishTable(), table);
     }
 
     @Test

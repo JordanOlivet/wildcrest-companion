@@ -1,6 +1,5 @@
 package io.lakio.wildcrest.companion.languagemix;
 
-import com.google.gson.JsonParseException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
@@ -20,7 +19,9 @@ import org.slf4j.LoggerFactory;
 /**
  * Reads the language mix from the enabled resource packs and applies it to the texts the game just loaded
  * (ADR-004). The rules come from the pack that wins {@link #RULES}; every pack that ships {@link #CHOICES}
- * chooses a language for some families, a pack above another winning a family both name.
+ * chooses a language for some families, a pack above another winning a family both name. Every file comes
+ * from a resource pack, which a player or a server can supply: one that cannot be used is named in the log
+ * and left out, and never stops the game's loading.
  */
 public final class LanguageMixResources {
 
@@ -56,19 +57,31 @@ public final class LanguageMixResources {
                         choice.pack, choice.language, family, RULES);
             }
         });
+        // Language Reload hands the game an empty list while no language is set: no language is shown yet.
         String shownLanguage = languages.isEmpty() ? "" : languages.get(languages.size() - 1);
-        Map<String, Integer> replaced = LanguageMix.apply(table, rules.get(), languageByFamily, shownLanguage,
-                (language, consumer) -> readLanguage(resources, language, consumer));
+        Map<String, Integer> replaced;
+        try {
+            replaced = LanguageMix.apply(table, rules.get(), languageByFamily, shownLanguage,
+                    (language, consumer) -> readLanguage(resources, language, consumer));
+        } catch (IllegalStateException runaway) {
+            LOG.error("language mix: nothing is mixed, the families of {} cannot be used: {}", RULES, runaway.getMessage());
+            return table;
+        }
         replaced.forEach((family, texts) -> {
             if (texts == 0) {
                 LOG.warn("language mix: no text of the family \"{}\" exists in {}: it stays in {}",
                         family, languageByFamily.get(family), shownLanguage);
             }
         });
-        LOG.info("language mix over {}: {}", shownLanguage, replaced.isEmpty() ? "every chosen family is already in that language"
-                : replaced.entrySet().stream()
-                        .map(family -> family.getKey() + " in " + languageByFamily.get(family.getKey()) + " (" + family.getValue() + " texts)")
-                        .collect(Collectors.joining(", ")));
+        if (languageByFamily.isEmpty()) {
+            LOG.info("language mix over {}: no chosen family is defined", shownLanguage);
+        } else if (replaced.isEmpty()) {
+            LOG.info("language mix over {}: every chosen family is already in that language", shownLanguage);
+        } else {
+            LOG.info("language mix over {}: {}", shownLanguage, replaced.entrySet().stream()
+                    .map(family -> family.getKey() + " in " + languageByFamily.get(family.getKey()) + " (" + family.getValue() + " texts)")
+                    .collect(Collectors.joining(", ")));
+        }
         return table;
     }
 
@@ -112,11 +125,17 @@ public final class LanguageMixResources {
                 continue;
             }
             for (Resource file : files) {
+                // Read whole before any text is sorted: what the rules throw on a text is not this file's fault.
+                Map<String, String> texts = new LinkedHashMap<>();
                 try (InputStream json = file.open()) {
-                    Language.loadFromJson(json, (key, text) -> consumer.accept(namespace, key, text));
-                } catch (IOException | JsonParseException unreadable) {
-                    LOG.warn("language mix: skipped {}:lang/{}.json of the pack {}: {}", namespace, language, file.sourcePackId(), unreadable.getMessage());
+                    Language.loadFromJson(json, texts::put);
+                } catch (IOException | RuntimeException unreadable) {
+                    // The game's reader fails in its own ways on a file that is not a language file (a null
+                    // pointer on an empty one); the game catches every exception there and skips the file.
+                    LOG.warn("language mix: skipped {}:lang/{}.json of the pack {}: {}", namespace, language, file.sourcePackId(), unreadable.toString());
+                    continue;
                 }
+                texts.forEach((key, text) -> consumer.accept(namespace, key, text));
             }
         }
     }

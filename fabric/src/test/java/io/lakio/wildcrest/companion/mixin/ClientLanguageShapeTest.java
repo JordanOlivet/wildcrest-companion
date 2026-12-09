@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -31,6 +32,7 @@ class ClientLanguageShapeTest {
         assertEquals(1, loaders.size(), "loadFrom is one method, as the mixin names it without a descriptor");
         assertEquals("(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/List;Z)Lnet/minecraft/client/resources/language/ClientLanguage;",
                 loaders.get(0).desc, "one resource manager and one list, for @Local(argsOnly = true)");
+        assertTrue((loaders.get(0).access & Opcodes.ACC_STATIC) != 0, "loadFrom is static, as the mixin's handler is");
         int frozen = 0;
         for (AbstractInsnNode instruction : loaders.get(0).instructions) {
             if (instruction instanceof MethodInsnNode call && call.owner.equals("com/google/common/collect/ImmutableMap")

@@ -3,9 +3,11 @@ package io.lakio.wildcrest.companion.languagemix;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.StringReader;
+import java.time.Duration;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -79,6 +81,35 @@ class FamilyRulesTest {
         assertMessage("\"namespaces\" of rule 1 is empty", "{\"rules\": [{\"family\": \"a\", \"namespaces\": []}]}");
         assertMessage("the pattern \"(\" in \"keys\" of rule 1", "{\"rules\": [{\"family\": \"a\", \"keys\": [\"(\"]}]}");
         assertMessage("a pattern in \"keys\" of rule 1 is not a text", "{\"rules\": [{\"family\": \"a\", \"keys\": [3]}]}");
+    }
+
+    @Test
+    void aPatternThatRunsAwayIsStoppedAndNamed() {
+        FamilyRules rules = rules("{\"rules\": [{\"family\": \"content\"}, {\"family\": \"places\", \"keys\": [\"(.*a){12}$\"]}]}");
+        FamilyRules runaway = rules("{\"rules\": [{\"family\": \"places\", \"keys\": [\"(.*a){12}$\"]}]}");
+        assertEquals(Optional.of("content"), rules.familyOf("minecraft", "a".repeat(32) + "b"));
+        IllegalStateException stopped = assertTimeoutPreemptively(Duration.ofSeconds(10),
+                () -> assertThrows(IllegalStateException.class, () -> runaway.familyOf("minecraft", "a".repeat(32) + "b")));
+        assertTrue(stopped.getMessage().contains("rule 1") && stopped.getMessage().contains("places"), stopped.getMessage());
+    }
+
+    @Test
+    void aPatternThatNestsTooDeepIsStoppedAndNamed() {
+        FamilyRules rules = rules("{\"rules\": [{\"family\": \"places\", \"keys\": [\"(a|b)*c\"]}]}");
+        IllegalStateException stopped = assertThrows(IllegalStateException.class, () -> rules.familyOf("minecraft", "a".repeat(20_000)));
+        assertTrue(stopped.getMessage().contains("rule 1"), stopped.getMessage());
+    }
+
+    @Test
+    void ordinaryPatternsOnALongKeyStayFarFromTheLimit() {
+        String parts = "item|block|entity|effect|enchantment|spell|skill|attribute|painting|tooltip|description|container";
+        FamilyRules rules = rules("{\"rules\": ["
+                + "{\"family\": \"places\", \"keys\": [\"^(biome|structure|dimension)\\\\.\", \"^[a-z0-9_-]+\\\\.(biome|structure)\\\\.\"]},"
+                + "{\"family\": \"dialogues\", \"keys\": [\"^(?!commands\\\\.|gui\\\\.)[a-z0-9_-]+\\\\.(advancements?|dialogs?|dialogue)\\\\.\", \"\\\\.(lore|journal)\\\\.\"]},"
+                + "{\"family\": \"content\", \"keys\": [\"^(" + parts + ")\\\\.\"]},"
+                + "{\"family\": \"interface\"}]}");
+        String longKey = "config." + "some_mod.a_rather_long_section.".repeat(40) + "tooltip";
+        assertEquals(Optional.of("interface"), rules.familyOf("some_mod", longKey));
     }
 
     private static void assertMessage(String expected, String json) {
