@@ -1,0 +1,109 @@
+plugins {
+    // see https://fabricmc.net/develop/ for new versions
+    id 'fabric-loom' version '1.8-SNAPSHOT'
+    id 'net.ltgt.errorprone' version '5.2.0'
+}
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'ParchmentMC'
+                url = 'https://maven.parchmentmc.org/'
+            }
+        }
+        filter { includeGroup('org.parchmentmc.data') }
+    }
+}
+
+// ADR-003: the patched mods are closed and not on a Maven repository, so the code compiles against stubs of
+// the few members it names, with their exact signatures. The stubs never reach the jar: at run time the
+// patched mod's own classes answer.
+sourceSets {
+    stubs
+    main {
+        compileClasspath += stubs.output
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Static analysis (ADR-002): Error Prone, pinned, since a newer one can add rules that fail the build.
+    errorprone 'com.google.errorprone:error_prone_core:2.53.0'
+}
+
+// Error Prone fails the compilation on its own error rules and on the rules named below, which point
+// at real bugs; its warnings are off, mostly style on this code.
+tasks.withType(JavaCompile).configureEach {
+    options.release = Integer.parseInt(java_version)
+    options.errorprone {
+        disableAllWarnings = true
+        error('EmptyCatch', 'FutureReturnValueIgnored', 'IntLongMath', 'ListRemoveAmbiguous',
+                'MissingOverride', 'ModifyCollectionInEnhancedForLoop', 'NarrowCalculation')
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+loom {
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
+    }
+    runs {
+        client {
+            client()
+            runDir('runs/client')
+        }
+        server {
+            server()
+            runDir('runs/server')
+        }
+    }
+}
+
+processResources {
+    var expandProps = [
+            'version'              : version,
+            'mod_id'               : mod_id,
+            'mod_name'             : mod_name,
+            'mod_author'           : mod_author,
+            'license'              : license,
+            'description'          : project.description,
+            'minecraft_version'    : minecraft_version,
+            'fabric_loader_version': fabric_loader_version,
+            'java_version'         : java_version,
+            'cobbletracker_breaks' : cobbletracker_breaks
+    ]
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand expandProps
+    }
+    inputs.properties(expandProps)
+}
+
+// ADR-001: the license files ship inside the jar. The repository root is one level above the mod's build.
+tasks.withType(Jar).configureEach {
+    from(rootProject.rootDir) {
+        include 'LICENSE', 'COPYING'
+        rename { "${it}_${mod_id}" }
+    }
+}

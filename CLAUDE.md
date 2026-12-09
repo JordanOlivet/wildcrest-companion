@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+**Wildcrest Companion** (`wildcrest_companion`), the Wildcrest modpack's own mod (ADR-001): the code the pack needs that no resource pack, datapack or config can give, such as CobbleTracker's spawn announcements in each player's language (ADR-003). Minecraft 1.21.1, Fabric, Java 21. License: LGPL-3.0-only, private repository, not published on a store: the jar ships inside the pack (the author's CurseForge instance `Medieval MC [FABRIC] MMC3`).
+
+Read first, in order: `docs/STATUS.md` (where the project stands), `docs/ROADMAP.md` (all the planned work, in order), `docs/adr/README.md` (the index of the ADRs, binding; open the ones the work touches), the plan of the subject in progress in `docs/plans/`.
+
+## Commands
+
+```powershell
+uv run tools/check.py                    # the check: file sizes, ADR numbers, white space, roadmap, Python analysis, Java analysis and unit tests (before each commit; CI runs it)
+uv run tools/check.py --fix-whitespace   # repair what the white space step reports
+uv run tools/check.py --update-baseline  # after a file listed in ratchet-baseline.txt shrank
+.\gradlew.bat build --no-daemon          # the jar: fabric\build\libs\wildcrest_companion-1.21.1-<version>.jar
+.\gradlew.bat test --no-daemon           # unit tests only
+$env:WILDCREST_MODS_DIR = "<instance>\mods"; .\gradlew.bat test --no-daemon   # also holds the patches' contracts against the pack's jars
+```
+
+Python 3 goes through **uv** (`uv run <script>`).
+
+## Test levels
+
+| Level | Command | Runs in CI |
+|-------|---------|------------|
+| unit | `.\gradlew.bat test` (JUnit 5): the logic that needs no game (tokens, keys, the rebuilt message). With `WILDCREST_MODS_DIR` naming the pack's mods folder, `AnnouncementShapeTest` also holds `CobbleTrackerContract` against CobbleTracker's jar; skipped without it | yes, through the check (without the jars) |
+| integration | absent: no dev run loads CobbleTracker, which is closed and not on a Maven repository. The end-to-end run stands in: the mod logs `patched CobbleTracker <version>` at launch, and the mixin's six calls are required, so a launch proves the patch applied | no |
+| end-to-end | Wildcrest's bench with the built jar in the instance's `mods` folder: `python -I tools/bench/session.py start --change "options.txt:lang=fr_fr"` in the instance, a spawn announced, the chat line read in `.bench/run/logs/latest.log` | no: it needs a window, a GPU and the modpack |
+
+## Hot paths
+
+None: an announcement is built a few times an hour, when a notable Pokémon spawns.
+
+## Architecture
+
+- `fabric/src/main/java/io/lakio/wildcrest/companion/`: `WildcrestCompanion`, the entry point; one package per feature. `cobbletracker/` holds the framework-light logic (`TranslationToken` and `SpawnNames`, plain Java; `TranslatedAnnouncement`, Minecraft's text components only) and `CobbleTrackerContract`, the targeted names; `mixin/` holds the mixins, thin, each calling its feature's logic.
+- `fabric/src/stubs/java/`: stubs of the targeted mods' classes the code names, with their exact signatures (ADR-003). On the main compile classpath, never in the jar.
+- `fabric/src/main/resources/`: `fabric.mod.json` and `wildcrest_companion.mixins.json` (`required`, `defaultRequire: 1`); the values in `${...}` come from `gradle.properties` at `processResources`.
+- The mod ships no text: the translation keys a feature uses are written in the pack's resource packs (English in `Wildcrest Assets`, French in `Wildcrest-FR.zip`).
+
+## Departures from the global rules
+
+- Static analysis of the Java code is Error Prone with seven rules as errors and its warnings off (ADR-002), as on Heatsink, Farfield and Krios.
+- The bootstrap commits went straight to `main` (the user, 2026-12-09); every change after them goes through a branch and a pull request.
+
+## Gotchas
+
+- A mixin into a closed mod names its call by the jar's own descriptor, intermediary names included (`net/minecraft/class_5250`), with `remap = false`: Loom does not rewrite it.
+- The Write tool turns a `\uXXXX` escape typed in Java source into the raw character: write such constants through a script, then grep for the escape.

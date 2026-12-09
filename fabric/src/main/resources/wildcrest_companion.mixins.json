@@ -1,0 +1,12 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "CobbleTrackerAnnouncementMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

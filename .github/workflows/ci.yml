@@ -1,0 +1,15 @@
+name: CI
+
+# ADR-002: a thin caller of the shared reusable workflow; the check (tools/check.py) runs after the build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    uses: JordanOlivet/ci-workflows/.github/workflows/build-gradle-mod.yml@main
+    with:
+      working-directory: .
+      artifact-name: wildcrest_companion-jars
+      checks: uv run tools/check.py
