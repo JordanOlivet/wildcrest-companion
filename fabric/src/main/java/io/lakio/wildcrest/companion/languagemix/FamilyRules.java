@@ -21,6 +21,13 @@ public final class FamilyRules {
     /** A family's id, as the rules and the choices write it. */
     static final Pattern FAMILY = Pattern.compile("[a-z0-9_]+");
 
+    /**
+     * The character reads the rules may spend on one text. The patterns come from a resource pack, which a server
+     * can supply: one that backtracks without end would freeze the game on its render thread. Wildcrest's rules
+     * spend 308 reads on their costliest key (ADR-004).
+     */
+    static final int READS_PER_TEXT = 100_000;
+
     private final List<Rule> rules;
 
     private FamilyRules(List<Rule> rules) {
@@ -58,11 +65,25 @@ public final class FamilyRules {
         return new FamilyRules(List.copyOf(rules));
     }
 
-    /** The family of a text, by the namespace of the language file that holds it and its key. */
+    /**
+     * The family of a text, by the namespace of the language file that holds it and its key.
+     *
+     * @throws IllegalStateException when a rule's pattern runs away on this text; its message names the rule
+     */
     public Optional<String> familyOf(String namespace, String key) {
-        for (Rule rule : rules) {
-            if (rule.fits(namespace, key)) {
-                return Optional.of(rule.family);
+        Reads reads = new Reads();
+        CharSequence countedNamespace = new Counted(namespace, reads);
+        CharSequence countedKey = new Counted(key, reads);
+        for (int index = 0; index < rules.size(); index++) {
+            Rule rule = rules.get(index);
+            try {
+                if (rule.fits(countedNamespace, countedKey)) {
+                    return Optional.of(rule.family);
+                }
+            } catch (OutOfReads | StackOverflowError runaway) {
+                // A pattern can also nest a call per character: on a long key the stack ends before the reads do.
+                throw new IllegalStateException("rule " + (index + 1) + " (\"" + rule.family + "\") has a pattern that runs away on the key \""
+                        + (key.length() > 80 ? key.substring(0, 80) + "..." : key) + "\" of the namespace \"" + namespace + "\"", runaway);
             }
         }
         return Optional.empty();
@@ -107,9 +128,44 @@ public final class FamilyRules {
     /** An empty list fits any namespace, or any key. */
     private record Rule(String family, List<Pattern> namespaces, List<Pattern> keys) {
 
-        boolean fits(String namespace, String key) {
+        boolean fits(CharSequence namespace, CharSequence key) {
             return (namespaces.isEmpty() || namespaces.stream().anyMatch(pattern -> pattern.matcher(namespace).matches()))
                     && (keys.isEmpty() || keys.stream().anyMatch(pattern -> pattern.matcher(key).find()));
         }
+    }
+
+    /** How many character reads the rules have left for one text. */
+    private static final class Reads {
+        private int left = READS_PER_TEXT;
+    }
+
+    /** A text that counts its reads, so a pattern cannot spend more than {@link #READS_PER_TEXT} on it. */
+    private record Counted(String text, Reads reads) implements CharSequence {
+
+        @Override
+        public char charAt(int index) {
+            if (--reads.left < 0) {
+                throw new OutOfReads();
+            }
+            return text.charAt(index);
+        }
+
+        @Override
+        public int length() {
+            return text.length();
+        }
+
+        @Override
+        public CharSequence subSequence(int start, int end) {
+            return new Counted(text.substring(start, end), reads);
+        }
+
+        @Override
+        public String toString() {
+            return text;
+        }
+    }
+
+    private static final class OutOfReads extends RuntimeException {
     }
 }

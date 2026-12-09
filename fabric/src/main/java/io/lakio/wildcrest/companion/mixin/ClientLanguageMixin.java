@@ -19,7 +19,7 @@ abstract class ClientLanguageMixin {
 
     @ModifyArg(method = "loadFrom",
             at = @At(value = "INVOKE", target = "Lcom/google/common/collect/ImmutableMap;copyOf(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap;", remap = false),
-            require = 1, allow = 1)
+            allow = 1)
     private static Map<String, String> wildcrest$mixed(Map<String, String> table, @Local(argsOnly = true) ResourceManager resources,
                                                        @Local(argsOnly = true) List<String> languages) {
         return LanguageMixResources.mixed(table, resources, languages);
