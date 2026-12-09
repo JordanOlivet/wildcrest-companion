@@ -8,6 +8,12 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
   - [x] R-1.1 The token, the mixin on CobbleTracker 1.2.1, unit tests and the contract test against its jar
   - [x] R-1.2 Seen in the game: an announcement in English, then in French, from the Wildcrest bench
 
+## v0.2.0
+
+- [~] R-2 Languages mixed by family: the game stays in one language and chosen families of text (Pokémon, dialogues, places) are read in another, each family switched by enabling a small resource pack (ADR-004, `docs/journal/2026-12-09-language-mix.md`)
+  - [ ] R-2.1 The rules, the choices, the mixin on the game's language loader, unit tests
+  - [ ] R-2.2 Seen in the game: an English game with Pokémon in French, a French game with places in English, from the Wildcrest bench
+
 ## Not scheduled
 
 ## Dropped
