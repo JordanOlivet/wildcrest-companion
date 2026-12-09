@@ -1,0 +1,66 @@
+package io.lakio.wildcrest.companion.mixin;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
+
+/**
+ * A mixin left out of the configuration fails nothing: the game starts without its patch. Every compiled
+ * mixin class is listed, and one that touches a client class only is listed for the client only.
+ */
+class MixinsAreListedTest {
+
+    @Test
+    void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
+        JsonObject configuration;
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.mixins.json")) {
+            assertTrue(bytes != null, "the mixin configuration among the resources");
+            try (Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+                configuration = JsonParser.parseReader(json).getAsJsonObject();
+            }
+        }
+        Set<String> listed = new TreeSet<>();
+        for (String side : new String[] {"mixins", "client", "server"}) {
+            if (configuration.has(side)) {
+                for (JsonElement name : configuration.getAsJsonArray(side)) {
+                    assertTrue(listed.add(name.getAsString()), name + " is listed once");
+                }
+            }
+        }
+        Path compiled = Path.of(MixinsAreListedTest.class.getResource("CobbleTrackerAnnouncementMixin.class").toURI()).getParent();
+        Set<String> classes = new TreeSet<>();
+        try (Stream<Path> files = Files.list(compiled)) {
+            files.map(file -> file.getFileName().toString())
+                    .filter(name -> name.endsWith("Mixin.class"))
+                    .forEach(name -> classes.add(name.substring(0, name.length() - ".class".length())));
+        }
+        assertFalse(classes.isEmpty(), "compiled mixin classes in " + compiled);
+        assertEquals(classes, listed);
+    }
+
+    @Test
+    void theLanguageMixinIsForTheClientOnly() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.mixins.json");
+                Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+            JsonObject configuration = JsonParser.parseReader(json).getAsJsonObject();
+            // ClientLanguage does not exist on a dedicated server: listed for both sides, the mixin would stop it.
+            assertTrue(configuration.getAsJsonArray("client").toString().contains("\"ClientLanguageMixin\""));
+        }
+    }
+}

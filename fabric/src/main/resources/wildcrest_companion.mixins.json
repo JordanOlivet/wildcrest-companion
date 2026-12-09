@@ -6,6 +6,9 @@
     "mixins": [
         "CobbleTrackerAnnouncementMixin"
     ],
+    "client": [
+        "ClientLanguageMixin"
+    ],
     "injectors": {
         "defaultRequire": 1
     }
