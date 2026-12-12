@@ -8,7 +8,8 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 
 | ADR | Decision | Date | Status |
 |-----|----------|------|--------|
-| [001](001-the-packs-own-mod.md) | Wildcrest Companion: the pack's own mod, Fabric 1.21.1, Java 21, LGPL-3.0, private | 2026-12-09 | active |
+| [001](001-the-packs-own-mod.md) | Wildcrest Companion: the pack's own mod, Fabric 1.21.1, Java 21, LGPL-3.0, private | 2026-12-09 | active, amended by 005 |
 | [002](002-the-check-and-ci.md) | The check and CI: ratchet, Error Prone, ruff, no layout formatter, the shared workflow | 2026-12-09 | active |
 | [003](003-cobbletracker-announcements-per-player.md) | CobbleTracker announcements in each player's language: a token in the templates, a required mixin | 2026-12-09 | active |
 | [004](004-languages-mixed-by-family.md) | Languages mixed by family of texts: rules and choice packs in the modpack, a client mixin on the game's language loader | 2026-12-09 | active |
+| [005](005-releases-by-tag-published-by-ci.md) | Releases by tag, published by CI to CurseForge and a GitHub Release; a public repository; patched mods shown as optional on the store | 2026-12-12 | active |

@@ -89,4 +89,4 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Feedback
 
-Report bugs and ideas in this page's comments.
+Bugs and ideas: [GitHub issues](https://github.com/JordanOlivet/wildcrest-companion/issues). Source: [github.com/JordanOlivet/wildcrest-companion](https://github.com/JordanOlivet/wildcrest-companion).
