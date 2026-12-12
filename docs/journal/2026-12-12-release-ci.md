@@ -52,4 +52,4 @@ Left, with the reason:
 - A run by hand on a tag already on CurseForge: what the store does with a second upload of the same version.
 - The CurseForge page and its categories compared with `docs/listing/`: not read back.
 - The relation as CurseForge shows it (an optional dependency on CobbleTracker): the run's log does not print the relations it sent, so it is read on the file's page of the store.
-- The file on the store's page: a new file is read there once the store has approved it.
+- The file once the store has approved it: the user saw it on the project's page, waiting for the store's approval (2026-12-12).
