@@ -11,7 +11,6 @@ docs/listing/
 ## Rules
 
 - The listing states only what the released version does. What is planned stays out of the feature list; a feature that ships enters it with its release.
-- The mod has no release yet and has its page all the same, because the store asks for a text when the project is created. The text describes the first version to be released, and is brought to the rule above at that release.
 - A figure quotes a measure recorded in a journal of `docs/journal/`, with its conditions; a claim names what shows it.
 - The texts speak of the targeted mods' behavior only, as a player or a pack author sees it: never of their code's names, nor of how it was read.
 - "Compatibility" lists only the versions the mod was run with, and says what was not run.

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**Wildcrest Companion** (`wildcrest_companion`), the Wildcrest modpack's own mod (ADR-001): the code the pack needs that no resource pack, datapack or config can give, such as CobbleTracker's spawn announcements in each player's language (ADR-003) and languages mixed by family of texts (ADR-004). Minecraft 1.21.1, Fabric, Java 21. License: LGPL-3.0-only, public repository. A tag releases it to its CurseForge project (ADR-005); until the first one, the jar ships inside the pack (the author's CurseForge instance `Medieval MC [FABRIC] MMC3`).
+**Wildcrest Companion** (`wildcrest_companion`), the Wildcrest modpack's own mod (ADR-001): the code the pack needs that no resource pack, datapack or config can give, such as CobbleTracker's spawn announcements in each player's language (ADR-003) and languages mixed by family of texts (ADR-004). Minecraft 1.21.1, Fabric, Java 21. License: LGPL-3.0-only, public repository. A tag releases it to its CurseForge project and as a GitHub Release (ADR-005); the pack it is made for is the author's CurseForge instance `Medieval MC [FABRIC] MMC3`.
 
 Read first, in order: `docs/STATUS.md` (where the project stands), `docs/ROADMAP.md` (all the planned work, in order), `docs/adr/README.md` (the index of the ADRs, binding; open the ones the work touches), the plan of the subject in progress in `docs/plans/`.
 
