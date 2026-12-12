@@ -1,0 +1,65 @@
+name: 'Release'
+
+# Push a tag v<gradle.properties version>[-<pre-release>] (ADR-005, e.g. v0.2.0) to build the jar at that
+# version and publish it to CurseForge and a GitHub Release, through the shared workflow (as Heatsink and
+# Krios do). A tag without a pre-release label publishes as a release, -alpha.N as alpha, -beta.N / -rc.N
+# as beta. Needs the repository secret CURSEFORGE_TOKEN.
+#
+# Run it by hand (Actions > Release > Run workflow) to publish an existing tag again: to CurseForge when
+# the upload failed, or the GitHub Release, off by default there (it exists).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'An existing tag, v<version>'
+        required: true
+        type: string
+      curseforge:
+        description: 'Publish to CurseForge'
+        type: boolean
+        default: true
+      github-release:
+        description: 'Create or update the GitHub Release'
+        type: boolean
+        default: false
+
+jobs:
+  # The publisher skips a store whose token is empty and still ends green: without this job, a release
+  # whose secret is missing would look published.
+  token:
+    name: CurseForge token
+    runs-on: ubuntu-latest
+    steps:
+      - name: The secret is set when CurseForge is asked for
+        env:
+          TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE: ${{ github.event_name == 'push' || inputs.curseforge }}
+        run: |
+          if [ "$CURSEFORGE" != "true" ]; then
+            echo "CurseForge is not asked for: no token needed"
+          elif [ -z "$TOKEN" ]; then
+            echo "::error::The repository secret CURSEFORGE_TOKEN is not set: nothing would reach CurseForge"
+            exit 1
+          else
+            echo "CURSEFORGE_TOKEN is set"
+          fi
+
+  publish:
+    needs: token
+    permissions:
+      contents: write
+    uses: JordanOlivet/ci-workflows/.github/workflows/publish-mod.yml@v1
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      mod-name: 'Wildcrest Companion'
+      game-versions: 1.21.1
+      # The project's id, not a secret: docs/listing/README.md records it too. An empty id skips the store.
+      curseforge-id: ${{ (github.event_name == 'push' || inputs.curseforge) && '1870271' || '' }}
+      github-release: ${{ github.event_name == 'push' || inputs.github-release }}
+      targets: >-
+        [{"loader":"fabric","label":"Fabric","files":"fabric/build/libs/wildcrest_companion-*.jar"}]
+    secrets:
+      curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
