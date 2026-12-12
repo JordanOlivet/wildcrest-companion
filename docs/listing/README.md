@@ -21,18 +21,18 @@ docs/listing/
 
 ## Publishing
 
-By hand, until a script is needed: the summary in the project's settings, `description.md` pasted in the description editor (switch it to Markdown first). Then read the page's preview: the code blocks must still show `<tr:...>`, `<#E040FB>`, `<version>` and `\\.` as written.
+The versions are published by the release workflow (ADR-005). The page's texts by hand, until a script is needed: the summary in the project's settings, `description.md` pasted in the description editor (switch it to Markdown first). Then read the page's preview: the code blocks must still show `<tr:...>`, `<#E040FB>`, `<version>` and `\\.` as written.
 
 ## Fields set once in the project's settings
 
 | Field | Value |
 |---|---|
 | Name | Wildcrest Companion |
-| CurseForge project | to fill in once created |
+| CurseForge project | its id is the repository variable `CURSEFORGE_ID` (ADR-005) |
 | Class | Mods |
 | Categories | Utility & QoL (main); Server Utility (to check in the form) |
 | Environment | client and server: the client for the language mix, the server (or the client in single player) for the announcements |
 | License | LGPL-3.0-only |
-| Source, issues | none while the repository is private (ADR-001); the page's comments take the feedback |
+| Source, issues | the repository; its issue tracker |
 | Dependencies | none required; CobbleTracker (CurseForge project `1628706`) as an optional one |
 | Icon | the Wildcrest pack's icon for now (the user, 2026-12-12); the mod has none of its own |
