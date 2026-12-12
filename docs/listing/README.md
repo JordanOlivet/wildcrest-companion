@@ -29,7 +29,7 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | Name | Wildcrest Companion |
 | CurseForge project | its id is the repository variable `CURSEFORGE_ID` (ADR-005) |
 | Class | Mods |
-| Categories | Utility & QoL (main); Server Utility (to check in the form) |
+| Categories | set by the user in the project's form |
 | Environment | client and server: the client for the language mix, the server (or the client in single player) for the announcements |
 | License | LGPL-3.0-only |
 | Source, issues | the repository; its issue tracker |

@@ -37,6 +37,8 @@ Left, with the reason:
 - CurseForge's category names, and that its description editor keeps the code blocks as written (`<tr:...>`, `<#E040FB>`, `<version>`, `\\.`): to look at in the page's preview after pasting.
 - Everything the page lists as not run.
 
+After the release (2026-12-12), the user read the page on the store: it is right.
+
 ## Open
 
 - The repository is private, so the page links no source and no issue tracker, and the jar's `contact.sources` leads nowhere for a player. Before the first published file, the user decides: the repository becomes public and the page links it, or `contact.sources` leaves `fabric.mod.json`.
