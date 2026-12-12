@@ -26,20 +26,25 @@ import org.junit.jupiter.api.Test;
  */
 class MixinsAreListedTest {
 
+    /** Every mixin configuration fabric.mod.json names: the mod's own, and the one of the patches that apply where they fit. */
+    private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json"};
+
     @Test
     void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
-        JsonObject configuration;
-        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.mixins.json")) {
-            assertTrue(bytes != null, "the mixin configuration among the resources");
-            try (Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
-                configuration = JsonParser.parseReader(json).getAsJsonObject();
-            }
-        }
         Set<String> listed = new TreeSet<>();
-        for (String side : new String[] {"mixins", "client", "server"}) {
-            if (configuration.has(side)) {
-                for (JsonElement name : configuration.getAsJsonArray(side)) {
-                    assertTrue(listed.add(name.getAsString()), name + " is listed once");
+        for (String path : CONFIGURATIONS) {
+            JsonObject configuration;
+            try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream(path)) {
+                assertTrue(bytes != null, path + " among the resources");
+                try (Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+                    configuration = JsonParser.parseReader(json).getAsJsonObject();
+                }
+            }
+            for (String side : new String[] {"mixins", "client", "server"}) {
+                if (configuration.has(side)) {
+                    for (JsonElement name : configuration.getAsJsonArray(side)) {
+                        assertTrue(listed.add(name.getAsString()), name + " is listed once");
+                    }
                 }
             }
         }
@@ -61,6 +66,18 @@ class MixinsAreListedTest {
             JsonObject configuration = JsonParser.parseReader(json).getAsJsonObject();
             // ClientLanguage does not exist on a dedicated server: listed for both sides, the mixin would stop it.
             assertTrue(configuration.getAsJsonArray("client").toString().contains("\"ClientLanguageMixin\""));
+        }
+    }
+
+    @Test
+    void theStarterKitMixinIsForTheClientOnlyAndGoesThroughItsPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.starterkit.mixins.json");
+                Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+            JsonObject configuration = JsonParser.parseReader(json).getAsJsonObject();
+            // The chooser is a client screen; and only the plugin's shape check keeps a changed chooser from stopping the game (ADR-006).
+            assertTrue(configuration.getAsJsonArray("client").toString().contains("\"StarterKitChooserMixin\""));
+            assertFalse(configuration.has("mixins"), "no mixin of this configuration for both sides");
+            assertEquals("io.lakio.wildcrest.companion.starterkit.StarterKitMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 }
