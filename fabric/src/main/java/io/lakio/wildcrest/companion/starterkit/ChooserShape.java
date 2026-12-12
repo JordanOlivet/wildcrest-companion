@@ -3,6 +3,7 @@ package io.lakio.wildcrest.companion.starterkit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -76,13 +77,13 @@ public final class ChooserShape {
                 && call.name.equals(name) && call.desc.equals(descriptor);
     }
 
-    /** {@code Lowner;name:descriptor}, as a mixin's target names a field. */
+    /** {@code Lowner;name:descriptor}, as a mixin's target names a field: a read, as the mixin's injector asks. */
     private static Predicate<AbstractInsnNode> field(String target) {
         String owner = target.substring(1, target.indexOf(';'));
         String rest = target.substring(owner.length() + 2);
         String name = rest.substring(0, rest.indexOf(':'));
         String descriptor = rest.substring(name.length() + 1);
-        return instruction -> instruction instanceof FieldInsnNode field && field.owner.equals(owner)
+        return instruction -> instruction instanceof FieldInsnNode field && field.getOpcode() == Opcodes.GETSTATIC && field.owner.equals(owner)
                 && field.name.equals(name) && field.desc.equals(descriptor);
     }
 }

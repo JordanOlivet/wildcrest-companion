@@ -33,7 +33,8 @@
     "custom": {
         "mc-publish": {
             "dependencies": [
-                "cobbletracker(optional)"
+                "cobbletracker(optional)",
+                "starterkit(optional){curseforge:starter-kit}"
             ]
         }
     }

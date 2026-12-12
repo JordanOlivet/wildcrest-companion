@@ -38,7 +38,8 @@ public final class StarterKitMixinPlugin implements IMixinConfigPlugin {
         ClassNode chooser;
         try {
             chooser = MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
-        } catch (ClassNotFoundException | IOException unreadable) {
+        } catch (ClassNotFoundException | IOException | RuntimeException unreadable) {
+            // Any failure to read the chooser leaves the patch out: a text of the interface never stops the game (ADR-006).
             LOG.warn("Starter Kit {}: cannot read {}, its kit texts stay as the server writes them", version(), targetClassName, unreadable);
             return false;
         }

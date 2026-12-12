@@ -36,6 +36,15 @@ class ChooserShapeTest {
     }
 
     @Test
+    void aWriteOfTheSentenceIsNotItsRead() {
+        // The mixin changes the value read (GETSTATIC): a chooser that only writes the field would fail it.
+        ClassNode chooser = chooser(0, 1, 1, 1);
+        chooser.methods.get(0).instructions.add(new FieldInsnNode(Opcodes.PUTSTATIC,
+                "com/natamus/starterkit_common_fabric/config/ConfigHandler", "chooseKitText", "Ljava/lang/String;"));
+        assertMisfit(chooser, "chooseKitText");
+    }
+
+    @Test
     void aMissingMethodDoesNotFit() {
         ClassNode chooser = chooser(1, 1, 1, 1);
         chooser.methods.removeIf(method -> method.name.equals("setupButtons"));

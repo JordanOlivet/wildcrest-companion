@@ -71,9 +71,9 @@ class MixinsAreListedTest {
 
     @Test
     void theStarterKitMixinIsForTheClientOnlyAndGoesThroughItsPlugin() throws IOException {
-        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.starterkit.mixins.json");
-                Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
-            JsonObject configuration = JsonParser.parseReader(json).getAsJsonObject();
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.starterkit.mixins.json")) {
+            assertTrue(bytes != null, "the Starter Kit mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
             // The chooser is a client screen; and only the plugin's shape check keeps a changed chooser from stopping the game (ADR-006).
             assertTrue(configuration.getAsJsonArray("client").toString().contains("\"StarterKitChooserMixin\""));
             assertFalse(configuration.has("mixins"), "no mixin of this configuration for both sides");
