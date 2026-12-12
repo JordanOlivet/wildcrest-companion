@@ -34,6 +34,7 @@ The user created the CurseForge project, made the repository public and asked fo
 - Both workflow files parse with a YAML parser.
 - `uv run tools/check.py`: 6 steps passed on each commit's tree.
 - The first release, at the user's word ("go v0.2.0", 2026-12-12), once the workflow was listed `active` and `main`'s CI green on the tagged commit: the tag `v0.2.0` pushed, the run green in about a minute. Its own lines: `CURSEFORGE_ID and CURSEFORGE_TOKEN are set`, `Version 0.2.0 (release)`, `Successfully published the assets to CurseForge`. The GitHub Release "Wildcrest Companion 0.2.0" holds `wildcrest_companion-1.21.1-0.2.0.jar` (49,780 bytes), not a pre-release, with the changelog's three lines.
+- On the store, read by the user (2026-12-12): the released file is on the project's page, waiting for the store's approval; its relation to CobbleTracker is right; the page is right.
 
 ## Review
 
@@ -50,6 +51,4 @@ Left, with the reason:
 ## Not verified
 
 - A run by hand on a tag already on CurseForge: what the store does with a second upload of the same version.
-- The CurseForge page and its categories compared with `docs/listing/`: not read back.
-- The relation as CurseForge shows it (an optional dependency on CobbleTracker): the run's log does not print the relations it sent, so it is read on the file's page of the store.
-- The file once the store has approved it: the user saw it on the project's page, waiting for the store's approval (2026-12-12).
+- The file once the store has approved it.
