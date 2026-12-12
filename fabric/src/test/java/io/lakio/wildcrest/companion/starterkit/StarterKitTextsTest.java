@@ -26,6 +26,12 @@ class StarterKitTextsTest {
     }
 
     @Test
+    void aNameLoweredInTurkishGivesTheSameKey() {
+        // Starter Kit lowers the description's kit name in the player's locale: in Turkish "Iron" becomes "ıron".
+        assertEquals(StarterKitTexts.key("Iron", "description"), StarterKitTexts.key("ıron", "description"));
+    }
+
+    @Test
     void aTranslatedTextReplacesTheServersOne() {
         assertEquals("Chevalier", StarterKitTexts.name("knight", "Knight", FRENCH));
         assertEquals("Masse, bouclier et plates.", StarterKitTexts.description("knight", "Mace, shield and plate.", FRENCH));

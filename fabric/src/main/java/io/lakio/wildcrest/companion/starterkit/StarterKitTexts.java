@@ -24,7 +24,9 @@ public final class StarterKitTexts {
     /** The key of a kit's text: its file name, lowered as Starter Kit lowers it, then one part. */
     static String key(String kitName, String part) {
         StringBuilder key = new StringBuilder(PREFIX);
-        for (char character : kitName.toLowerCase(Locale.ROOT).toCharArray()) {
+        for (char lowered : kitName.toLowerCase(Locale.ROOT).toCharArray()) {
+            // Starter Kit lowers the description's kit name in the player's locale: Turkish's dotless i is an i.
+            char character = lowered == '\u0131' ? 'i' : lowered;
             boolean allowed = character >= 'a' && character <= 'z' || character >= '0' && character <= '9'
                     || character == '_' || character == '.' || character == '-';
             key.append(allowed ? character : '_');
