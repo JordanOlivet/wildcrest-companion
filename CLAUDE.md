@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**Wildcrest Companion** (`wildcrest_companion`), the Wildcrest modpack's own mod (ADR-001): the code the pack needs that no resource pack, datapack or config can give, such as CobbleTracker's spawn announcements in each player's language (ADR-003) and languages mixed by family of texts (ADR-004). Minecraft 1.21.1, Fabric, Java 21. License: LGPL-3.0-only, private repository, not published on a store: the jar ships inside the pack (the author's CurseForge instance `Medieval MC [FABRIC] MMC3`).
+**Wildcrest Companion** (`wildcrest_companion`), the Wildcrest modpack's own mod (ADR-001): the code the pack needs that no resource pack, datapack or config can give, such as CobbleTracker's spawn announcements in each player's language (ADR-003) and languages mixed by family of texts (ADR-004). Minecraft 1.21.1, Fabric, Java 21. License: LGPL-3.0-only, private repository. Its CurseForge project is being set up from `docs/listing/`, with no file published yet: the jar ships inside the pack (the author's CurseForge instance `Medieval MC [FABRIC] MMC3`).
 
 Read first, in order: `docs/STATUS.md` (where the project stands), `docs/ROADMAP.md` (all the planned work, in order), `docs/adr/README.md` (the index of the ADRs, binding; open the ones the work touches), the plan of the subject in progress in `docs/plans/`.
 
@@ -38,6 +38,7 @@ None: an announcement is built a few times an hour, when a notable Pokémon spaw
 - `fabric/src/main/java/io/lakio/wildcrest/companion/`: `WildcrestCompanion`, the entry point; one package per feature. `cobbletracker/` holds the framework-light logic (`TranslationToken` and `SpawnNames`, plain Java; `TranslatedAnnouncement`, Minecraft's text components only) and `CobbleTrackerContract`, the targeted names; `languagemix/` holds the mix (ADR-004): `FamilyRules`, `LanguageChoices` and `LanguageMix`, plain Java and Gson, and `LanguageMixResources`, which reads them from the game's resource manager; `mixin/` holds the mixins, thin, each calling its feature's logic.
 - `fabric/src/stubs/java/`: stubs of the targeted mods' classes the code names, with their exact signatures (ADR-003). On the main compile classpath, never in the jar.
 - `fabric/src/main/resources/`: `fabric.mod.json` and `wildcrest_companion.mixins.json` (`required`, `defaultRequire: 1`); the values in `${...}` come from `gradle.properties` at `processResources`.
+- `docs/listing/`: the texts of the mod's CurseForge page and the rules they follow (its `README.md`). A change of what the released mod does changes them in the same pull request.
 - The mod ships no text and no pack data: the translation keys a feature uses are written in the pack's resource packs (English in `Wildcrest Assets`, French in `Wildcrest-FR.zip`), and so are the language mix's family rules (`Wildcrest Assets`) and its choice packs (`resourcepacks/Wildcrest FR - *` and `Wildcrest EN - *`).
 
 ## Departures from the global rules

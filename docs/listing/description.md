@@ -1,0 +1,92 @@
+**Wildcrest Companion** is the Wildcrest modpack's own mod: what the pack needs and no resource pack, datapack or config can give. Its two features are about language.
+
+Fabric · Minecraft 1.21.1 · client and server
+
+It is made for Wildcrest, which ships everything the mod needs. The mod itself holds no text and no rules: installed alone, it changes nothing. Another modpack can use it by shipping its own, as "For modpack authors" explains.
+
+## What it does
+
+### Languages mixed by family of texts
+
+Minecraft shows one language at a time. With this mod the game stays in one language and chosen families of text are read in another: an English game with the Pokémon names and the dialogues in French, or a French game with the biomes in English.
+
+- A player switches a family by enabling one of the modpack's small resource packs in the game's resource pack screen, like any other pack. No config file to edit.
+- Every translation the game can load counts: the game's own, each mod's, each enabled resource pack's. Nothing is copied, so nothing goes stale when a mod updates.
+- A text the chosen language lacks keeps the game's language.
+- Each load of the resources writes one line to the log, such as `language mix over en_us: pokemon in fr_fr (14428 texts), dialogues in fr_fr (5676 texts)`.
+
+### CobbleTracker's spawn announcements in each player's language
+
+CobbleTracker announces notable spawns with the text of its server config: one language for every player, the Pokémon's and the biome's names in English. With this mod, a `chat`, `title`, `subtitle` or `actionbar` template of `config/cobbletracker/announcements.yml` can hold a translation token instead of fixed text:
+
+```yaml
+chat: "<#E040FB><tr:mypack.cobbletracker.galarian.chat:white:green></#E040FB>"
+```
+
+Each player then reads the announcement in their own language, the Pokémon's and the biome's names included.
+
+- The key's translation takes the Pokémon's name as `%1$s` and the biome's as `%2$s`. The two colors after the key, optional, style them.
+- The colors CobbleTracker reads around the token apply as before.
+- A template without a token is shown as CobbleTracker writes it.
+
+## For modpack authors
+
+**The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
+
+```json
+{"rules": [
+  {"family": "places", "keys": ["^(biome|structure|dimension)\\."]},
+  {"family": "pokemon", "namespaces": [".*cobble.*"]},
+  {"family": "interface"}
+]}
+```
+
+A pattern is a regular expression. A namespace pattern must fit the whole namespace of the language file, a key pattern is found anywhere in the key, and a rule with neither takes every text left. A text no rule fits is never mixed.
+
+**The choices.** One small resource pack per choice, none enabled by default: a `pack.mcmeta` and `assets/wildcrest_companion/language_mix/choices.json`, which names families and language codes:
+
+```json
+{"pokemon": "fr_fr"}
+```
+
+Several packs add up. When two name the same family, the higher one in the list wins.
+
+**The announcements.** Write the token in CobbleTracker's templates, and the key's text in your pack's language files, `en_us` at least:
+
+```json
+{"mypack.cobbletracker.galarian.chat": "A Galarian %1$s appeared in the %2$s biome."}
+```
+
+- The key is in lower case: letters, digits, `_`, `.` and `-`.
+- `%1$s` is the Pokémon's name alone: the sentence says "Shiny" or "Galarian" itself.
+- A template holds one token. A second one, or one the mod refuses, reaches the players raw, with a warning in the server's log.
+- Ship the key in a resource pack that is always enabled: a player whose game lacks it reads the raw key.
+
+## Safe by design
+
+- A resource pack's file that cannot be used never stops the game, and is never silent: the log says what is ignored and why, with the pack's name.
+- A rule's pattern that would run without end stops the mix with an error that names the rule, and the game's texts stay as they were.
+- With CobbleTracker installed, the mod writes `patched CobbleTracker <version>` to the log at launch. Without it, that part does nothing.
+
+## Limits
+
+- Text that is not a translation key is out of reach, as for any resource pack: a quest book that picks its file by the game's language (FTB Quests), text a server sends as plain strings.
+- Language Reload's item search in several languages does not see the mix.
+- What CobbleTracker adds around a template stays in English: its `[CobbleTracker]` prefix, and the words around the coordinates it can add to the chat line.
+- CobbleTracker's Discord message is not translated.
+
+## Compatibility
+
+- Run with CobbleTracker 1.2.1, Cobblemon 1.8.4 and Language Reload 1.7.6, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
+- Not run: a dedicated server; a CobbleTracker before or after 1.2.1; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
+
+## Installing
+
+- On the client for the language mix, and where the server runs for the announcements.
+- No dependency, not even Fabric API. CobbleTracker is optional.
+- LGPL-3.0-only: use it in any modpack.
+
+## Feedback
+
+Report bugs and ideas in this page's comments.

@@ -1,0 +1,1 @@
+The Wildcrest modpack's own mod. It lets each player mix languages, such as an English game with the Pokémon names in French.

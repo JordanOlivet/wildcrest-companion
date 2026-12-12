@@ -1,0 +1,38 @@
+# Store listing
+
+The texts of the mod's CurseForge page, kept here so a change is reviewed like any other.
+
+```
+docs/listing/
+  description.md   the page's body, Markdown
+  summary.txt      the short description
+```
+
+## Rules
+
+- The listing states only what the released version does. What is planned stays out of the feature list; a feature that ships enters it with its release.
+- The mod has no release yet and has its page all the same, because the store asks for a text when the project is created. The text describes the first version to be released, and is brought to the rule above at that release.
+- A figure quotes a measure recorded in a journal of `docs/journal/`, with its conditions; a claim names what shows it.
+- The texts speak of the targeted mods' behavior only, as a player or a pack author sees it: never of their code's names, nor of how it was read.
+- "Compatibility" lists only the versions the mod was run with, and says what was not run.
+- The summary gives the mod's purpose and says it is Wildcrest's, nothing more: the description holds the details (the user, 2026-12-12).
+- The page names no version of the mod itself: the number goes stale at the next release.
+- Edit the store only after the user has validated the text.
+
+## Publishing
+
+By hand, until a script is needed: the summary in the project's settings, `description.md` pasted in the description editor (switch it to Markdown first). Then read the page's preview: the code blocks must still show `<tr:...>`, `<#E040FB>`, `<version>` and `\\.` as written.
+
+## Fields set once in the project's settings
+
+| Field | Value |
+|---|---|
+| Name | Wildcrest Companion |
+| CurseForge project | to fill in once created |
+| Class | Mods |
+| Categories | Utility & QoL (main); Server Utility (to check in the form) |
+| Environment | client and server: the client for the language mix, the server (or the client in single player) for the announcements |
+| License | LGPL-3.0-only |
+| Source, issues | none while the repository is private (ADR-001); the page's comments take the feedback |
+| Dependencies | none required; CobbleTracker (CurseForge project `1628706`) as an optional one |
+| Icon | the Wildcrest pack's icon for now (the user, 2026-12-12); the mod has none of its own |
