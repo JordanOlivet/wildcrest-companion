@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "plugin": "io.lakio.wildcrest.companion.starterkit.StarterKitMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "StarterKitChooserMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
