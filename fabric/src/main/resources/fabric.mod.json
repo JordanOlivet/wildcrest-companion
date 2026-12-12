@@ -8,7 +8,8 @@
         "${mod_author}"
     ],
     "contact": {
-        "sources": "https://github.com/JordanOlivet/wildcrest-companion"
+        "sources": "https://github.com/JordanOlivet/wildcrest-companion",
+        "issues": "https://github.com/JordanOlivet/wildcrest-companion/issues"
     },
     "license": "${license}",
     "environment": "*",
@@ -27,5 +28,12 @@
     },
     "breaks": {
         "cobbletracker": "${cobbletracker_breaks}"
+    },
+    "custom": {
+        "mc-publish": {
+            "dependencies": [
+                "cobbletracker(optional)"
+            ]
+        }
     }
 }
