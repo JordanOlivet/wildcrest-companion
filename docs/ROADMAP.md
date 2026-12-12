@@ -4,7 +4,7 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 ## v0.3.0
 
-- [~] R-5 Starter Kit's kit names and descriptions in each player's language: the mod shows one text per kit, written in the server's files (asked for Wildcrest's first join, its R-6.3: the pack is released with them in French too)
+- [x] R-5 Starter Kit's kit chooser in each player's language: its sentence, the kit's name and description, its button (ADR-006, `docs/journal/2026-12-12-starter-kit-texts.md`); seen in the Wildcrest bench in English and in French
 
 ## Not scheduled
 
