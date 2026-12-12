@@ -29,6 +29,13 @@ Each player then reads the announcement in their own language, the Pokémon's an
 - The colors CobbleTracker reads around the token apply as before.
 - A template without a token is shown as CobbleTracker writes it.
 
+### Starter Kit's kit chooser in each player's language
+
+Starter Kit's chooser shows the kit names and descriptions of the server's files, the sentence of its config and an English button: one language for every player. With this mod, each of them can come from a translation the modpack ships, so each player reads the chooser in their own language.
+
+- A text without a translation stays as Starter Kit shows it.
+- The patch applies only while Starter Kit's chooser keeps the shape it was written against, whatever Starter Kit's version. Otherwise the log warns and the chooser stays as it is: the game is never stopped for it.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -62,11 +69,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 - A template holds one token. A second one, or one the mod refuses, reaches the players raw, with a warning in the server's log.
 - Ship the key in a resource pack that is always enabled: a player whose game lacks it reads the raw key.
 
+**The kit chooser.** Fill these keys in your pack's language files: `wildcrest_companion.starter_kit.<kit>.name` and `.description`, `<kit>` being the kit's file name in lower case, any character other than a letter, a digit, `_`, `.` or `-` made an underscore; `wildcrest_companion.starter_kit.choose`, whose `%s` is the player's name; and `wildcrest_companion.starter_kit.button`. A text may start with a formatting code such as `§f` to choose its colour.
+
 ## Safe by design
 
 - A resource pack's file that cannot be used never stops the game, and is never silent: the log says what is ignored and why, with the pack's name.
 - A rule's pattern that would run without end stops the mix with an error that names the rule, and the game's texts stay as they were.
 - With CobbleTracker installed, the mod writes `patched CobbleTracker <version>` to the log at launch. Without it, that part does nothing.
+- With Starter Kit installed, the mod writes `patched Starter Kit <version>` to the log at launch, or a warning that says what changed in its chooser.
 
 ## Limits
 
@@ -77,14 +87,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Cobblemon 1.8.4 and Language Reload 1.7.6, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4 and Language Reload 1.7.6, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
 - Not run: a dedicated server; a CobbleTracker before or after 1.2.1; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
-- On the client for the language mix, and where the server runs for the announcements.
-- No dependency, not even Fabric API. CobbleTracker is optional.
+- On the client for the language mix and the kit chooser, and where the server runs for the announcements.
+- No dependency, not even Fabric API. CobbleTracker and Starter Kit are optional.
 - LGPL-3.0-only: use it in any modpack.
 
 ## Feedback
