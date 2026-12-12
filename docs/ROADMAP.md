@@ -4,7 +4,7 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 ## v0.3.0
 
-- [ ] R-5 Starter Kit's kit names and descriptions in each player's language: the mod shows one text per kit, written in the server's files (asked for Wildcrest's first join, its R-6.3: the pack is released with them in French too)
+- [~] R-5 Starter Kit's kit names and descriptions in each player's language: the mod shows one text per kit, written in the server's files (asked for Wildcrest's first join, its R-6.3: the pack is released with them in French too)
 
 ## Not scheduled
 
