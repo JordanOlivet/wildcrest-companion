@@ -24,8 +24,8 @@
 
 ## Verified
 
-- Unit tests, with `WILDCREST_MODS_DIR` on the pack's mods folder: `TierSlotsTest` 4, `RestoredModifiersTest` 2, `MekanismShapeTest` 7, `MekanismJarShapeTest` 1, all passing, with the suites before them.
-- Each new test seen failing on a planted bug, three runs with the files restored after each: the preferred-slot test dropped, the dedup dropped, the required slots filtered by preference, the guard's removal skipped, a `break` after the first source, the configuration check, the cancel count, the branch check, the head check (TAIL instead of HEAD, which also failed the jar test), the event check, the handler count.
+- Unit tests, with `WILDCREST_MODS_DIR` on the pack's mods folder: `TierSlotsTest` 4, `RestoredModifiersTest` 2, `GuardedListenerTest` 3, `MekanismShapeTest` 10, `MekanismJarShapeTest` 1, all passing, with the suites before them.
+- Each new test seen failing on a planted bug, three runs with the files restored after each: the preferred-slot test dropped, the dedup dropped, the required slots filtered by preference, the guard's removal skipped, a `break` after the first source, the configuration check, the cancel count, the branch check, the head check (TAIL instead of HEAD, which also failed the jar test), the event check, the handler count. After the review, two more runs: the listener's guard catching another error type (which failed the mismatch test and the test that other errors still show) and its stop flag inverted, the try-block check, the switch check and the handler-calls-the-poster check each dropped.
 - The built jar's calls use the jars' own intermediary descriptors (`javap` of the remapped jar: `Tiered.TIER:Lnet/minecraft/class_9331;`, `ModifyItemAttributeModifiersImpl.invoke:(Lnet/minecraft/class_1799;Lnet/minecraft/class_9285;)Lnet/minecraft/class_9285;`), and no stub is in it.
 - Wildcrest's bench, the template world of 2026-12-13 01:35, the built jar swapped for the pack's in the bench's copy only, Mekanism Fabricated 10.7.19 loaded. At launch: `restoring the attribute modifiers that Mekanism Fabricated 10.7.19+fabric.0 cancels: TieredZ, Thermoo, Eternal Starlight`. Then, with `attribute @s <attribute> get`:
 
@@ -39,6 +39,17 @@
 
 - The tooltip of the legendary sword with the built jar shows 7.2 Attack Damage, +15% Crit Chance and +2 Luck, as without Mekanism.
 - The count of log lines holding "exception" or "error" was 848 with the built jar, 847 in the control game.
+
+## Review
+
+A reviewer without this work's context read the diff, the rules and the four jars (`javap`). It found no wrong result on the per-slot path that sets the stats, and every stub matching its jar. Fixed:
+
+- The listener's own calls into Mekanism's event and bus were outside the guard, and Mekanism's bus runs listeners with no catch: a Mekanism update that changed `addModifier` would have stopped every tick. `GuardedListener` now stops the listener at a `LinkageError`, and `addListener` is guarded at launch.
+- The shape check now also refuses a switch or a try block in a handler, and asks each handler to call the method that posts the event, not only that such a method exists.
+- The store page (`docs/listing/`) now names the new feature's log line, the versions it ran with, where to install it and its optional mods; `CLAUDE.md`'s first paragraph got its comma back.
+- ADR-007 now gives the right reason for a slot named twice (Mekanism's event refuses a second id), notes the tooltip's difference from TieredZ's per-group path and a Thermoo id collision, and says why the four mods are not store relations.
+
+Left as it is: the drop warning of a source also fires for a linkage error inside a mod that source calls (Frostiful's callback through Thermoo); its wording now says so, and the stack trace names the class. A CurseForge project id of CobbleTracker sits in `docs/listing/README.md` since before this work.
 
 ## Not verified
 
