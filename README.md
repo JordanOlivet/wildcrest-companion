@@ -14,6 +14,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 
 - **Starter Kit's kit chooser in each player's language.** Starter Kit shows the kit names and descriptions the server's files hold, the sentence of the client's config and an English button. With this mod, a resource pack can give each of them in any language: `wildcrest_companion.starter_kit.<kit>.name` and `.description` (the kit being its file name in lower case, any character other than a letter, a digit, `_`, `.` or `-` made an underscore), `wildcrest_companion.starter_kit.choose` (its `%s` is the player's name) and `wildcrest_companion.starter_kit.button`. A text without a translation stays as Starter Kit shows it. A text may start with a formatting code such as `§f` for its colour. The patch applies only while Starter Kit's chooser keeps the shape it was written against, whatever its version; otherwise the log warns and the chooser is left as it is.
 
+- **The attribute modifiers Mekanism Fabricated cancels, given back.** Mekanism Fabricated 10.7.19 cancels vanilla's gathering of an item's attribute modifiers after rebuilding the base ones, so TieredZ's tiers, the frost and heat resistance Frostiful and Scorchful give armour through Thermoo, and Eternal Starlight's accessories act no more. This mod adds them back through the event Mekanism posts before it cancels, only while Mekanism's mixin keeps that shape (ADR-007).
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json

@@ -14,3 +14,4 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [004](004-languages-mixed-by-family.md) | Languages mixed by family of texts: rules and choice packs in the modpack, a client mixin on the game's language loader | 2026-12-09 | active |
 | [005](005-releases-by-tag-published-by-ci.md) | Releases by tag, published by CI to CurseForge and a GitHub Release; a public repository; patched mods shown as optional on the store | 2026-12-12 | active |
 | [006](006-starter-kit-chooser-in-each-players-language.md) | Starter Kit's kit chooser in each player's language: keys the pack fills, a client patch that applies where it fits | 2026-12-12 | active |
+| [007](007-attribute-modifiers-mekanism-cancels.md) | The attribute modifiers Mekanism Fabricated cancels (TieredZ, Thermoo, Eternal Starlight) given back through its own event, while its mixin keeps that shape | 2026-12-13 | active |
