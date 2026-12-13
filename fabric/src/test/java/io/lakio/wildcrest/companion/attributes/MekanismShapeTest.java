@@ -12,8 +12,11 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LabelNode;
+import org.objectweb.asm.tree.LookupSwitchInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TableSwitchInsnNode;
+import org.objectweb.asm.tree.TryCatchBlockNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 
 /** The shape check on Mekanism mixins built here, one part taken out or changed at a time. */
@@ -56,7 +59,47 @@ class MekanismShapeTest {
 
     @Test
     void aMixinThatNoLongerPostsTheEventDoesNotFit() {
-        assertMisfit(mixin(true, true, false, false), CONFIG, "posts");
+        assertBothHandlers(mixin(true, true, false, false), "makes and posts");
+    }
+
+    @Test
+    void aHandlerThatNoLongerCallsThePosterDoesNotFit() {
+        // A poster left in the class but no longer called: the launch line would say "restoring" with nothing to listen to.
+        ClassNode mixin = mixin(true, true, false, true);
+        handlers(mixin).forEach(handler -> handler.instructions.remove(handler.instructions.getFirst()));
+        assertBothHandlers(mixin, "makes and posts");
+    }
+
+    @Test
+    void aHandlerThatSwitchesBeforeCancellingDoesNotFit() {
+        ClassNode mixin = mixin(true, true, false, true);
+        for (MethodNode handler : handlers(mixin)) {
+            LabelNode cancel = new LabelNode();
+            handler.instructions.insert(cancel);
+            handler.instructions.insert(new LookupSwitchInsnNode(cancel, new int[0], new LabelNode[0]));
+            handler.instructions.insert(new InsnNode(Opcodes.ICONST_0));
+        }
+        assertBothHandlers(mixin, "does not cancel once");
+        ClassNode tabled = mixin(true, true, false, true);
+        for (MethodNode handler : handlers(tabled)) {
+            LabelNode cancel = new LabelNode();
+            handler.instructions.insert(cancel);
+            handler.instructions.insert(new TableSwitchInsnNode(0, 0, cancel, cancel));
+        }
+        assertBothHandlers(tabled, "does not cancel once");
+    }
+
+    @Test
+    void aHandlerThatCatchesAroundTheCancelDoesNotFit() {
+        ClassNode mixin = mixin(true, true, false, true);
+        for (MethodNode handler : handlers(mixin)) {
+            LabelNode start = new LabelNode();
+            LabelNode end = new LabelNode();
+            handler.instructions.insert(start);
+            handler.instructions.add(end);
+            handler.tryCatchBlocks.add(new TryCatchBlockNode(start, end, end, "java/lang/RuntimeException"));
+        }
+        assertBothHandlers(mixin, "does not cancel once");
     }
 
     @Test
@@ -64,6 +107,16 @@ class MekanismShapeTest {
         ClassNode mixin = mixin(true, true, false, true);
         mixin.methods.removeIf(method -> method.desc.equals(MekanismContract.HANDLER_DESCRIPTORS.get(1)));
         assertMisfit(mixin, CONFIG, "0 handlers");
+    }
+
+    private static List<MethodNode> handlers(ClassNode mixin) {
+        return mixin.methods.stream().filter(method -> MekanismContract.HANDLER_DESCRIPTORS.contains(method.desc)).toList();
+    }
+
+    private static void assertBothHandlers(ClassNode mixin, String named) {
+        List<String> misfits = MekanismShape.misfits(mixin, CONFIG);
+        assertEquals(2, misfits.size(), misfits.toString());
+        assertTrue(misfits.stream().allMatch(misfit -> misfit.contains(named)), misfits.toString());
     }
 
     private static void assertMisfit(ClassNode mixin, String config, String named) {
