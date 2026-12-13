@@ -30,7 +30,7 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | CurseForge project | its id is the repository variable `CURSEFORGE_ID` (ADR-005) |
 | Class | Mods |
 | Categories | set by the user in the project's form |
-| Environment | client and server: the client for the language mix, the server (or the client in single player) for the announcements |
+| Environment | client and server: the client for the language mix and the kit chooser, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated |
 | License | LGPL-3.0-only |
 | Source, issues | the repository; its issue tracker |
 | Dependencies | none required; CobbleTracker (CurseForge project `1628706`) as an optional one |

@@ -85,6 +85,7 @@ Several packs add up. When two name the same family, the higher one in the list 
 - A rule's pattern that would run without end stops the mix with an error that names the rule, and the game's texts stay as they were.
 - With CobbleTracker installed, the mod writes `patched CobbleTracker <version>` to the log at launch. Without it, that part does nothing.
 - With Starter Kit installed, the mod writes `patched Starter Kit <version>` to the log at launch, or a warning that says what changed in its chooser.
+- With Mekanism Fabricated installed, the mod writes `restoring the attribute modifiers that Mekanism Fabricated <version> cancels: ...` to the log at launch, or a warning when Mekanism Fabricated changed. An update of one of the mods involved that no longer fits costs its bonuses, with a warning, never the game.
 
 ## Limits
 
@@ -95,14 +96,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4 and Language Reload 1.7.6, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10) and Eternal Starlight 0.7.0, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
 - Not run: a dedicated server; a CobbleTracker before or after 1.2.1; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
-- On the client for the language mix and the kit chooser, and where the server runs for the announcements.
-- No dependency, not even Fabric API. CobbleTracker and Starter Kit are optional.
+- On the client for the language mix and the kit chooser, where the server runs for the announcements, and on both for the item bonuses.
+- No dependency, not even Fabric API. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo and Eternal Starlight are optional.
 - LGPL-3.0-only: use it in any modpack.
 
 ## Feedback
