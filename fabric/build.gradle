@@ -28,7 +28,10 @@ repositories {
 // the few members it names, with their exact signatures. The stubs never reach the jar: at run time the
 // patched mod's own classes answer.
 sourceSets {
-    stubs
+    stubs {
+        // The stubs of mods' methods that take or give the game's types need the game to compile.
+        compileClasspath += configurations.compileClasspath
+    }
     main {
         compileClasspath += stubs.output
     }
