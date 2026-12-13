@@ -1,5 +1,6 @@
 package io.lakio.wildcrest.companion;
 
+import io.lakio.wildcrest.companion.attributes.AttributeRestoration;
 import io.lakio.wildcrest.companion.cobbletracker.CobbleTrackerContract;
 import java.util.Arrays;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +18,7 @@ public final class WildcrestCompanion implements ModInitializer {
         FabricLoader.getInstance().getModContainer(CobbleTrackerContract.MOD_ID).ifPresentOrElse(
                 WildcrestCompanion::patchAnnouncements,
                 () -> LOG.info("CobbleTracker is not loaded: no announcement to translate"));
+        AttributeRestoration.start();
     }
 
     /**
