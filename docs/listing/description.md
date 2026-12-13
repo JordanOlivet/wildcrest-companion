@@ -1,4 +1,4 @@
-**Wildcrest Companion** is the Wildcrest modpack's own mod: what the pack needs and no resource pack, datapack or config can give. Its two features are about language.
+**Wildcrest Companion** is the Wildcrest modpack's own mod: what the pack needs and no resource pack, datapack or config can give. Its features are about language, and about mods that get in each other's way.
 
 Fabric · Minecraft 1.21.1 · client and server
 
@@ -35,6 +35,14 @@ Starter Kit's chooser shows the kit names and descriptions of the server's files
 
 - A text without a translation stays as Starter Kit shows it.
 - The patch applies only while Starter Kit's chooser keeps the shape it was written against, whatever Starter Kit's version. Otherwise the log warns and the chooser stays as it is: the game is never stopped for it.
+
+### Item bonuses that Mekanism Fabricated hides
+
+With Mekanism Fabricated installed, the bonuses some mods put on items do not act: TieredZ's item tiers (a legendary sword hits as hard as a plain one), the frost and heat resistance Frostiful and Scorchful give armour, and the bonuses of Eternal Starlight's accessories. This mod gives them back, on the player's stats and in the tooltips.
+
+- In Wildcrest's bench, a legendary iron sword went from 6 to 7.2 attack damage and from 0 to +2 luck, and leather armour from 0 to -2 heat resistance.
+- It acts only while Mekanism Fabricated keeps hiding them, and writes `restoring the attribute modifiers that Mekanism Fabricated <version> cancels: ...` to the log at launch. Once Mekanism Fabricated no longer hides them, the log warns and the mod adds nothing, so no bonus is counted twice.
+- Without Mekanism Fabricated, or without the three other mods, that part does nothing.
 
 ## For modpack authors
 
