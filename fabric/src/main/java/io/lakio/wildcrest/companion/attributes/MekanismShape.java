@@ -11,8 +11,10 @@ import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LookupSwitchInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TableSwitchInsnNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 
 /**
@@ -32,6 +34,8 @@ public final class MekanismShape {
         if (configMisfit != null) {
             misfits.add(configMisfit);
         }
+        List<MethodNode> posters = mixin.methods.stream()
+                .filter(method -> count(method, MekanismShape::isNewEvent) == 1 && count(method, MekanismShape::isPost) == 1).toList();
         for (String descriptor : MekanismContract.HANDLER_DESCRIPTORS) {
             List<MethodNode> handlers = mixin.methods.stream().filter(method -> method.desc.equals(descriptor)).toList();
             if (handlers.size() != 1) {
@@ -42,13 +46,14 @@ public final class MekanismShape {
             if (!cancellableAtHead(handler)) {
                 misfits.add(handler.name + descriptor + " is not a cancellable injection at the head");
             }
-            if (count(handler, MekanismShape::isCancel) != 1 || count(handler, instruction -> instruction instanceof JumpInsnNode) != 0) {
+            if (count(handler, MekanismShape::isCancel) != 1 || count(handler, MekanismShape::branches) != 0
+                    || (handler.tryCatchBlocks != null && !handler.tryCatchBlocks.isEmpty())) {
                 misfits.add(handler.name + descriptor + " does not cancel once on every path");
             }
-        }
-        boolean posts = mixin.methods.stream().anyMatch(method -> count(method, MekanismShape::isNewEvent) == 1 && count(method, MekanismShape::isPost) == 1);
-        if (!posts) {
-            misfits.add("no method makes and posts " + MekanismContract.EVENT);
+            // The event must be posted by the handler itself, before it cancels: else nothing is there to listen to.
+            if (count(handler, instruction -> callsOneOf(instruction, mixin.name, posters)) != 1) {
+                misfits.add(handler.name + descriptor + " does not call once a method that makes and posts " + MekanismContract.EVENT);
+            }
         }
         return misfits;
     }
@@ -116,6 +121,15 @@ public final class MekanismShape {
             }
         }
         return found;
+    }
+
+    private static boolean branches(AbstractInsnNode instruction) {
+        return instruction instanceof JumpInsnNode || instruction instanceof TableSwitchInsnNode || instruction instanceof LookupSwitchInsnNode;
+    }
+
+    private static boolean callsOneOf(AbstractInsnNode instruction, String owner, List<MethodNode> methods) {
+        return instruction instanceof MethodInsnNode call && call.owner.equals(owner)
+                && methods.stream().anyMatch(method -> method.name.equals(call.name) && method.desc.equals(call.desc));
     }
 
     private static boolean isCancel(AbstractInsnNode instruction) {

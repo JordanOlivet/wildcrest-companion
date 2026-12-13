@@ -43,7 +43,7 @@ public final class RestoredModifiers {
         List<ModifierSource> kept = new ArrayList<>(sources);
         kept.remove(source);
         sources = List.copyOf(kept);
-        LOG.warn("{} no longer matches what Wildcrest Companion was built against: its attribute modifiers stay cancelled by Mekanism Fabricated",
+        LOG.warn("{}'s attribute modifiers failed to link (an update of it, or of a mod it calls): they stay cancelled by Mekanism Fabricated from now on",
                 source.name(), mismatch);
     }
 }

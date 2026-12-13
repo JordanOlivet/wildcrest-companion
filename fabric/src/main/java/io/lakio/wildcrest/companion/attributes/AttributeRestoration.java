@@ -53,8 +53,15 @@ public final class AttributeRestoration {
             LOG.info("Mekanism Fabricated {} cancels attribute modifiers, but none of the mods this fix gives back is loaded", version);
             return;
         }
-        NeoForge.EVENT_BUS.addListener(ItemAttributeModifierEvent.class,
+        GuardedListener<ItemAttributeModifierEvent> listener = new GuardedListener<>("Mekanism Fabricated " + version,
                 event -> restored.addTo(event.getItemStack(), event::addModifier));
+        try {
+            NeoForge.EVENT_BUS.addListener(ItemAttributeModifierEvent.class, listener);
+        } catch (LinkageError mismatch) {
+            LOG.warn("Mekanism Fabricated {}'s event bus no longer matches what Wildcrest Companion was built against: no attribute modifier given back",
+                    version, mismatch);
+            return;
+        }
         LOG.info("restoring the attribute modifiers that Mekanism Fabricated {} cancels: {}", version,
                 String.join(", ", restored.sources().stream().map(ModifierSource::name).toList()));
     }

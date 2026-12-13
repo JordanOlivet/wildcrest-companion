@@ -24,7 +24,7 @@ class TierSlotsTest {
 
     @Test
     void requiredSlotsComeFirstAndEachSlotOnce() {
-        // A slot named twice would add the same modifier id twice, which the attribute map refuses.
+        // A slot named twice gives the same modifier id twice, which Mekanism's event would refuse the second time anyway.
         assertEquals(List.of("head", "mainhand"),
                 TierSlots.acting(new String[] {"head", "head"}, new String[] {"mainhand", "head"}, SWORD_PREFERS::contains));
     }
