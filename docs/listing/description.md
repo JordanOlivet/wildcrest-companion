@@ -44,6 +44,14 @@ With Mekanism Fabricated installed, the bonuses some mods put on items do not ac
 - It acts only while Mekanism Fabricated keeps hiding them, and writes `restoring the attribute modifiers that Mekanism Fabricated <version> cancels: ...` to the log at launch. Once Mekanism Fabricated no longer hides them, the log warns and the mod adds nothing, so no bonus is counted twice.
 - Without Mekanism Fabricated, or without the three other mods, that part does nothing.
 
+### Witchery's trees in the world
+
+Witchery's Fabric port defines its rowan, alder and hawthorn trees and never places them, nor its witch circles: a rowan only comes from Mutandis.
+
+- With Witchery installed, rare groves grow in new chunks: rowans in forests and taigas, alders in swamps, hawthorns in plains, about one chunk in 8.
+- Witch circles appear in the swamps and dark forests Witchery names for them.
+- Without Witchery, that part does nothing.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:

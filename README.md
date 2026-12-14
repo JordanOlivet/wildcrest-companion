@@ -16,6 +16,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 
 - **The attribute modifiers Mekanism Fabricated cancels, given back.** Mekanism Fabricated 10.7.19 cancels vanilla's gathering of an item's attribute modifiers after rebuilding the base ones, so TieredZ's tiers, the frost and heat resistance Frostiful and Scorchful give armour through Thermoo, and Eternal Starlight's accessories act no more. This mod adds them back through the event Mekanism posts before it cancels, only while Mekanism's mixin keeps that shape (ADR-007).
 
+- **Witchery's trees in the world.** Witchery's Fabric port defines its rowan, alder and hawthorn trees and places none, nor its witch circles. With Witchery installed, this mod adds a rare grove of rowans to forests and taigas, of alders to swamps, of hawthorns to plains (one chunk in 8), and Witchery's witch circles to the biomes Witchery names for them. Only new chunks get them.
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json
