@@ -31,6 +31,7 @@ public final class WitcheryWorldgen {
                     GenerationStep.Decoration.VEGETAL_DECORATION,
                     ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.parse(placement.placedFeature())));
         }
-        LOG.info("Witchery's trees and witch circles added to {} biome tags", WitcheryTrees.PLACEMENTS.size());
+        // Fabric applies them when a world loads: the bench proves the trees, this line only the registration.
+        LOG.info("Witchery's trees and witch circles registered for {} biome tags", WitcheryTrees.PLACEMENTS.size());
     }
 }
