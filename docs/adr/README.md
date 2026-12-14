@@ -15,3 +15,4 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [005](005-releases-by-tag-published-by-ci.md) | Releases by tag, published by CI to CurseForge and a GitHub Release; a public repository; patched mods shown as optional on the store | 2026-12-12 | active |
 | [006](006-starter-kit-chooser-in-each-players-language.md) | Starter Kit's kit chooser in each player's language: keys the pack fills, a client patch that applies where it fits | 2026-12-12 | active |
 | [007](007-attribute-modifiers-mekanism-cancels.md) | The attribute modifiers Mekanism Fabricated cancels (TieredZ, Thermoo, Eternal Starlight) given back through its own event, while its mixin keeps that shape | 2026-12-13 | active |
+| [008](008-witchery-trees-placed-by-the-mod.md) | Witchery's trees and witch circles placed by the mod, rarely, with the three placed features it needs; Fabric API's biome module compiled against | 2026-12-15 | active |
