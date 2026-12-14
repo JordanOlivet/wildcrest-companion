@@ -2,6 +2,7 @@ package io.lakio.wildcrest.companion;
 
 import io.lakio.wildcrest.companion.attributes.AttributeRestoration;
 import io.lakio.wildcrest.companion.cobbletracker.CobbleTrackerContract;
+import io.lakio.wildcrest.companion.witchery.WitcheryWorldgen;
 import java.util.Arrays;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -19,6 +20,7 @@ public final class WildcrestCompanion implements ModInitializer {
                 WildcrestCompanion::patchAnnouncements,
                 () -> LOG.info("CobbleTracker is not loaded: no announcement to translate"));
         AttributeRestoration.start();
+        WitcheryWorldgen.start();
     }
 
     /**
