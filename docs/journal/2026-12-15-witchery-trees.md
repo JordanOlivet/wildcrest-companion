@@ -23,3 +23,9 @@
 
 - `WitcheryTreesTest` (3 tests) and `WitcheryJarShapeTest`, against the pack's `witchery-fabric-0.3.7.jar`, pass. Each was seen failing once on a planted bug, its file restored after: the rowan's rarity set to 2 failed `everyPlacementOfTheModFitsItsRules`; the alder's line taken out of the table failed `eachWitcheryTreeIsPlacedSomewhere`; the load condition left unchecked failed `aPlacementWithoutWitcheryOrRarityIsRefused`; a fourth tree, `witchery:birch`, failed `thePacksWitcheryHasWhatThePlacementsDraw` (and the table test).
 - `uv run tools/check.py`: 6 steps passed.
+
+## Review (agent without the author's context)
+
+- No crash path found. Fixed: the store page said "No dependency, not even Fabric API" and left Witchery out of the optional mods, of the install sides and of what was not run (`docs/listing/description.md`, its `README.md` fields); the jar test missed the sapling's state the survival test names (now held equal to Witchery's own placement of each tree); the rules accepted a file drawing another tree, a rarity filter after the count, a load condition matched as a substring, and a file of the folder the table does not name; the log line said "added" where Fabric only registers; `CLAUDE.md` lacked the feature in its test levels, hot paths and opening.
+- After the fixes: 7 tests, each seen failing once on its own planted bug (an extra file in the folder; the rowan's rarity at 2; the alder left out of the table; the load condition matched as a substring; any Witchery feature accepted; a fourth tree `birch`; the rowan sapling's stage at 1), the files restored after.
+- Left for the bench: a world made before the mod shipped data (the bench's template world) loaded with the new jar, the log line, `/place feature`, and rowans in new chunks of a forest.
