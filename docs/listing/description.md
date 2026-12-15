@@ -104,9 +104,9 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10) and Eternal Starlight 0.7.0, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0 and Witchery 0.3.7, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
-- Not run: Witchery's trees in a world (until the release's bench run); a dedicated server; a CobbleTracker before or after 1.2.1; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
+- Not run: a dedicated server; a CobbleTracker before or after 1.2.1; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
