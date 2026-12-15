@@ -29,3 +29,16 @@
 - No crash path found. Fixed: the store page said "No dependency, not even Fabric API" and left Witchery out of the optional mods, of the install sides and of what was not run (`docs/listing/description.md`, its `README.md` fields); the jar test missed the sapling's state the survival test names (now held equal to Witchery's own placement of each tree); the rules accepted a file drawing another tree, a rarity filter after the count, a load condition matched as a substring, and a file of the folder the table does not name; the log line said "added" where Fabric only registers; `CLAUDE.md` lacked the feature in its test levels, hot paths and opening.
 - After the fixes: 7 tests, each seen failing once on its own planted bug (an extra file in the folder; the rowan's rarity at 2; the alder left out of the table; the load condition matched as a substring; any Witchery feature accepted; a fourth tree `birch`; the rowan sapling's stage at 1), the files restored after.
 - Left for the bench: a world made before the mod shipped data (the bench's template world) loaded with the new jar, the log line, `/place feature`, and rowans in new chunks of a forest.
+
+## Bench (Wildcrest, 2026-12-15 00:58 to 01:08)
+
+- The bench's template world, made at 00:50 by the pack's commit with the Companion jar of before this change (no data), loaded with this branch's jar in the run's copy: the case of an existing world. The log: `Witchery's trees and witch circles registered for 5 biome tags` (00:58:23), no error from the mod. The log's `Duplicate resource condition registered with id fabric:false` is another mod's: it was there in the game before, without this jar.
+- New chunks far from spawn, a 128 x 60 x 128 box around each `/locate biome` answer, logs counted by `/clone ... filtered`:
+
+| Biome (place) | rowan logs | alder logs | hawthorn logs | oak logs (control) |
+|---|---|---|---|---|
+| forest (29904, 30224) | 31 | 0 | 0 | 870 |
+| swamp (-26832, 28336) | 0 | 4 | 0 | 65 |
+| plains (29616, -29616) | 0 | 0 | 91 | 162 |
+
+- Each tree grows in its biomes only, and rarely in the forest (31 logs to 870 oak); in plains, where few trees grow, the hawthorns are a larger share. The witch circles were not looked for.
