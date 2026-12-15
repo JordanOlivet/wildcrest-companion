@@ -42,3 +42,8 @@
 | plains (29616, -29616) | 0 | 0 | 91 | 162 |
 
 - Each tree grows in its biomes only, and rarely in the forest (31 logs to 870 oak); in plains, where few trees grow, the hawthorns are a larger share. The witch circles were not looked for.
+
+## Release
+
+- Merged by the user as PR 9 (2026-12-15). The user's word for the release: "C'est mergé, publie la 0.3.0". The changelog the workflow builds from the commits since `v0.2.0` lists three fixes of code new in 0.3.0 itself (Starter Kit's patch, Mekanism's listener, Witchery's rules), told to the user, left as they are.
+- Tag `v0.3.0` on `55cf163`, pushed at 01:27. The release run: settings, build, `Publish Fabric` (`Successfully published the assets to CurseForge`) and `GitHub Release` (`prerelease: false`, `Release ready at .../releases/tag/v0.3.0`) all succeeded; the release holds `wildcrest_companion-1.21.1-0.3.0.jar`.

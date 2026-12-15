@@ -2,17 +2,17 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
-## v0.3.0
-
-- [x] R-5 Starter Kit's kit chooser in each player's language: its sentence, the kit's name and description, its button (ADR-006, `docs/journal/2026-12-12-starter-kit-texts.md`); seen in the Wildcrest bench in English and in French
-- [x] R-6 Attribute modifiers that Mekanism Fabricated cancels, given back: TieredZ's tiers, Frostiful's and Scorchful's armour resistance through Thermoo, Eternal Starlight's accessories (ADR-007, `docs/journal/2026-12-13-mekanism-attribute-modifiers.md`); seen in the Wildcrest bench for each of the three
-- [x] R-7 Witchery's trees and witch circles in the world, rarely: rowan in forests and taigas, alder in swamps, hawthorn in plains, the circles where Witchery's NeoForge build puts them (ADR-008, `docs/journal/2026-12-15-witchery-trees.md`)
-
 ## Not scheduled
 
 ## Dropped
 
 ## Released
+
+### v0.3.0 (2026-12-15, tag `v0.3.0`)
+
+- [x] R-5 Starter Kit's kit chooser in each player's language: its sentence, the kit's name and description, its button (ADR-006, `docs/journal/2026-12-12-starter-kit-texts.md`); seen in the Wildcrest bench in English and in French
+- [x] R-6 Attribute modifiers that Mekanism Fabricated cancels, given back: TieredZ's tiers, Frostiful's and Scorchful's armour resistance through Thermoo, Eternal Starlight's accessories (ADR-007, `docs/journal/2026-12-13-mekanism-attribute-modifiers.md`); seen in the Wildcrest bench for each of the three
+- [x] R-7 Witchery's trees and witch circles in the world, rarely: rowan in forests and taigas, alder in swamps, hawthorn in plains, the circles where Witchery's NeoForge build puts them (ADR-008, `docs/journal/2026-12-15-witchery-trees.md`)
 
 ### v0.2.0 (2026-12-12, tag `v0.2.0`)
 

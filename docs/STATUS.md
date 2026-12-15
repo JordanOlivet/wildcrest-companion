@@ -12,3 +12,4 @@ Where Wildcrest Companion stands. What comes next, in order, is in `docs/ROADMAP
 - The check is `uv run tools/check.py` (ADR-002), CI runs it.
 - The repository is public and the mod has a CurseForge project, its page's texts in `docs/listing/`. A pushed tag `v<version>` publishes a release there and on GitHub (ADR-005, `docs/journal/2026-12-12-release-ci.md`).
 - Released: 0.2.0 on 2026-12-12, tag `v0.2.0`, the mod's first release, on CurseForge and as a GitHub Release. The user read the store's page and the file's relation to CobbleTracker: both right. The Wildcrest pack still carries a jar built before the tag: the same code, without the metadata the release added.
+- Released: 0.3.0 on 2026-12-15, tag `v0.3.0`, on CurseForge and as a GitHub Release (the publish job: `Successfully published the assets to CurseForge`; the release `prerelease: false`, its asset `wildcrest_companion-1.21.1-0.3.0.jar`). It holds R-5, R-6 and R-7.
