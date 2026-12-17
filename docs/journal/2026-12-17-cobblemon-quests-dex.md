@@ -1,0 +1,35 @@
+# R-8: Cobblemon Quests 1.2.0 with Cobblemon 1.8
+
+## Plan
+
+- Goal: the server no longer stops at the first Pokédex change when Cobblemon Quests 1.2.0 runs with Cobblemon 1.8.4, and Cobblemon Quests' tasks count again (Wildcrest's "Ten new friends").
+- Approach: a patch that applies where it fits, as ADR-006 does: two mixins redirect each read of a renamed state to its new name, behind a plugin that checks Cobblemon's states and the patched methods' reads first (ADR-009).
+- Test level: unit (the shape check on built classes, the compiled mixins against the contract, the contract against the pack's jars); end-to-end in Wildcrest's bench (a Pokémon given and one caught, the quest's progress read from the save).
+- Risk: a mixin into another mod's internals; the user chose it over disabling Cobblemon Quests ("go companion", 2026-12-17).
+
+## Found
+
+- In Wildcrest's bench of 2026-12-17, the user chose a starter and the integrated server stopped: `java.lang.NoSuchFieldError: Class com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress does not have member field '... CAUGHT'`, at `CobblemonQuestsEventHandler.pokeDexChanged`, reached from `CobblemonStarterHandler.chooseStarter` through `PokedexManager.obtain`.
+- `javap` of Cobblemon 1.8.4's `PokedexEntryProgress`: `UNREGISTERED`, `SEEN`, `OWNED`. Cobblemon Quests 1.2.0's `gradle.properties` (branch `1.2.1-(1.21.1)` of its repository too) builds against Cobblemon 1.7.1, whose states were `ENCOUNTERED` and `CAUGHT`.
+- No newer Cobblemon Quests: 1.2.0 (2025-11-24) is the latest on CurseForge and on Modrinth; its repository's last commit, on the unreleased `1.2.1-(1.21.1)` branch (2025-12-07), still names Cobblemon 1.7.1.
+- A scan of every member Cobblemon Quests 1.2.0 names in Cobblemon (110) against the 1.8.4 jar: only `CAUGHT` and `ENCOUNTERED` are missing (the scan's other four lines were members inherited from Java or Minecraft classes). In FTB Quests 2101.1.39, FTB Library 2101.1.40 and FTB Teams 2101.1.9 (40 members): none missing (three static icon methods the scan's parser missed exist with the same descriptors, checked with `javap`).
+- The reads: `CobblemonQuestsEventHandler.pokeDexChanged` reads `CAUGHT` once and `ENCOUNTERED` twice; `CobblemonTask.increaseHaveRegistered` reads `CAUGHT` once. No other class names either state, as a field or a string.
+- Wildcrest's bench gives a random kit: its copy sets Starter Kit's `randomizeMultipleKitsToggle` (the pack's `tools/bench/launch.py`), which is why the user got no kit chooser in that run.
+
+## Done
+
+- `cobblemonquests/`: `CobblemonQuestsContract` (the two methods and their reads, the renames), `DexShape` (Cobblemon's states carry the 1.8 names and not the 1.7 ones; each method reads each old state as many times as the mixin replaces), `CobblemonQuestsMixinPlugin` (applies each mixin only where both fit, warns otherwise, logs `patched Cobblemon Quests <version>: <class> reads Cobblemon 1.8's Pokédex states`).
+- `CobblemonQuestsDexEventMixin` and `CobblemonQuestsTaskMixin`: a `@Redirect` per renamed read, `require` and `allow` set to the count. A stub of `PokedexEntryProgress` with the 1.8.4 names.
+- `fabric.mod.json`: the new mixin configuration, and Cobblemon Quests as an optional store relation. Version 0.3.1. ADR-009.
+
+## Verified
+
+- Unit: `WILDCREST_MODS_DIR=<instance>\mods .\gradlew.bat test`, 106 tests, 0 failures, 0 skipped (`DexJarShapeTest` ran against Cobblemon 1.8.4 and Cobblemon Quests 1.2.0). `uv run tools/check.py`: 6 steps passed.
+- Each new test seen failing, one planted bug at a time (11 plants, then the files restored and the suite green): a write counted as a read (`aWriteIsNotARead`); too many reads accepted (`eachCountThatDiffersIsNamed`); any static field taken for a state (`aStaticFieldThatIsNotAStateDoesNotCount`); the 1.7 names not checked (`cobblemon17StatesDoNotFit`); a missing method accepted (`aMissingMethodDoesNotFit`); the listener's count wrong in the contract (`thePacksCobblemonQuestsFits`, `theListenerAsReadFits`, `theRedirectsReplaceEveryReadTheContractCounts`); a new name wrong (`thePacksCobblemonHasThe18States`, `cobblemon18StatesFit`, `eachRedirectGivesTheNewNameOfTheStateItReplaces`); a redirect giving the wrong state; a redirect replacing one read of two; the store relation left out (`StoreRelationsTest`); a mixin left out of its configuration (`MixinsAreListedTest`).
+- Wildcrest's bench, 2026-12-17, the pack's committed state with the 0.3.1 jar in place of 0.3.0: the log says `patched Cobblemon Quests 1.2.0: CobblemonQuestsEventHandler reads Cobblemon 1.8's Pokédex states` and the same for `CobblemonTask`. `/pokegive Bench bulbasaur`, the starter's path that stopped the server: `[CHAT] Gave Bulbasaur to Bench`, the game goes on. A Pidgey caught with a master ball: `[CHAT] You've discovered a new Pokémon: Pidgey`, `[CHAT] Bench has made the advancement [A New Friend!]`, and after the game closed the team's save holds `7EE6D66D05167625: 1L`, the task of "Ten new friends". No crash report after the one of 00:53.
+
+## Not verified
+
+- A starter chosen through Cobblemon's own screen: the bench gave a Pokémon by command, which reaches the same `PokedexManager.obtain` the crash went through.
+- The other Cobblemon Quests actions (battles, evolutions, scans): the pack's quests use only `catch`, and the patched reads are all in the Pokédex paths.
+- A dedicated server.

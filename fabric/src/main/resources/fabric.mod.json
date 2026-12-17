@@ -20,7 +20,8 @@
     },
     "mixins": [
         "${mod_id}.mixins.json",
-        "${mod_id}.starterkit.mixins.json"
+        "${mod_id}.starterkit.mixins.json",
+        "${mod_id}.cobblemonquests.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
@@ -34,7 +35,8 @@
         "mc-publish": {
             "dependencies": [
                 "cobbletracker(optional)",
-                "starterkit(optional){curseforge:starter-kit}"
+                "starterkit(optional){curseforge:starter-kit}",
+                "cobblemon_quests(optional){curseforge:cobblemon-quests}"
             ]
         }
     }

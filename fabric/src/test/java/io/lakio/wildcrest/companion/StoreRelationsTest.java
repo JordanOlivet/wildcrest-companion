@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.lakio.wildcrest.companion.cobblemonquests.CobblemonQuestsContract;
 import io.lakio.wildcrest.companion.cobbletracker.CobbleTrackerContract;
 import io.lakio.wildcrest.companion.starterkit.StarterKitContract;
 import java.io.IOException;
@@ -27,9 +28,9 @@ class StoreRelationsTest {
 
     @Test
     void everyPatchedModIsPublishedAsAnOptionalDependency() throws IOException {
-        // A mod the mixins patch, bounded by "breaks" (CobbleTracker) or applied where it fits (Starter Kit, ADR-006).
+        // A mod the mixins patch, bounded by "breaks" (CobbleTracker) or applied where it fits (Starter Kit, ADR-006; Cobblemon Quests, ADR-009).
         Set<String> published = published(metadata());
-        for (String mod : new String[] {CobbleTrackerContract.MOD_ID, StarterKitContract.MOD_ID}) {
+        for (String mod : new String[] {CobbleTrackerContract.MOD_ID, StarterKitContract.MOD_ID, CobblemonQuestsContract.MOD_ID}) {
             String optional = mod + "(optional)";
             assertTrue(published.stream().anyMatch(relation -> relation.equals(optional) || relation.startsWith(optional + "{")),
                     "custom.mc-publish.dependencies holds \"" + optional + "\"; found " + published);
