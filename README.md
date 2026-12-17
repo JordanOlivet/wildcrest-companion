@@ -18,6 +18,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 
 - **Witchery's trees in the world.** Witchery's Fabric port defines its rowan, alder and hawthorn trees and places none, nor its witch circles. With Witchery installed, this mod adds a rare grove of rowans to forests and taigas, of alders to swamps, of hawthorns to plains (one chunk in 8), and Witchery's witch circles to the biomes Witchery names for them. Only new chunks get them.
 
+- **Cobblemon Quests with Cobblemon 1.8.** Cobblemon Quests 1.2.0 reads two Pokédex states Cobblemon 1.8 renamed, and the server stops at the first Pokédex change, a starter chosen included. With this mod, it reads their new names. The patch applies only while both mods keep the shape it was written against.
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json

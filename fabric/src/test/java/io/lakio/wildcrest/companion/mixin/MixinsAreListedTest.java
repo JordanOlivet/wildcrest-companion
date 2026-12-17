@@ -26,8 +26,9 @@ import org.junit.jupiter.api.Test;
  */
 class MixinsAreListedTest {
 
-    /** Every mixin configuration fabric.mod.json names: the mod's own, and the one of the patches that apply where they fit. */
-    private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json"};
+    /** Every mixin configuration fabric.mod.json names: the mod's own, and those of the patches that apply where they fit. */
+    private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
+            "/wildcrest_companion.cobblemonquests.mixins.json"};
 
     @Test
     void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
