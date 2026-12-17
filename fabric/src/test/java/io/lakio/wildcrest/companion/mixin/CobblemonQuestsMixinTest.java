@@ -54,33 +54,72 @@ class CobblemonQuestsMixinTest {
         }
     }
 
-    private record Redirect(String handler, String method, String target, int require, int allow, String gives) {
+    @Test
+    void eachRedirectReplacesAStaticReadInAnUnmappedInstanceMethod() throws IOException {
+        // The targets are instance methods of a mod's own classes: the handler is an instance method, and the
+        // descriptors are the jar's own, which remapping would rewrite: the class-wide remap = false covers each redirect.
+        for (Site site : CobblemonQuestsContract.SITES) {
+            String mixinName = MIXIN_OF_TARGET.get(site.owner());
+            assertEquals(Boolean.FALSE, annotationValue(mixinClass(mixinName).invisibleAnnotations, "remap"), mixinName + " @Mixin remap");
+            for (Redirect redirect : redirects(mixinName)) {
+                assertEquals(Opcodes.GETSTATIC, redirect.opcode(), redirect.handler());
+                assertEquals(0, redirect.access() & Opcodes.ACC_STATIC, redirect.handler() + " is an instance method");
+            }
+        }
     }
 
-    private static List<Redirect> redirects(String mixinName) throws IOException {
+    private record Redirect(String handler, String method, String target, int require, int allow, String gives,
+            int opcode, Boolean remap, int access) {
+    }
+
+    private static ClassNode mixinClass(String mixinName) throws IOException {
         ClassNode mixin = new ClassNode();
         try (InputStream bytes = CobblemonQuestsMixinTest.class.getResourceAsStream(mixinName + ".class")) {
             assertTrue(bytes != null, "the compiled mixin " + mixinName);
             new ClassReader(bytes).accept(mixin, 0);
         }
+        return mixin;
+    }
+
+    /** A value of the first annotation that holds the key, among a class's annotations of the given kind. */
+    private static Object annotationValue(List<AnnotationNode> annotations, String key) {
+        for (AnnotationNode annotation : annotations == null ? List.<AnnotationNode>of() : annotations) {
+            for (int index = 0; annotation.values != null && index < annotation.values.size(); index += 2) {
+                if (annotation.values.get(index).equals(key)) {
+                    return annotation.values.get(index + 1);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static List<Redirect> redirects(String mixinName) throws IOException {
+        ClassNode mixin = mixinClass(mixinName);
         return mixin.methods.stream().filter(method -> annotation(method) != null).map(method -> {
             AnnotationNode redirect = annotation(method);
             String target = null;
             int require = -1;
             int allow = -1;
             String selector = null;
+            Boolean remap = null;
+            int opcode = -1;
             for (int index = 0; index < redirect.values.size(); index += 2) {
                 Object value = redirect.values.get(index + 1);
                 switch ((String) redirect.values.get(index)) {
                     case "method" -> selector = ((List<?>) value).get(0).toString();
                     case "require" -> require = (Integer) value;
                     case "allow" -> allow = (Integer) value;
-                    case "at" -> target = atTarget((AnnotationNode) value);
+                    case "at" -> {
+                        target = atTarget((AnnotationNode) value);
+                        Object atOpcode = annotationValue(List.of((AnnotationNode) value), "opcode");
+                        opcode = atOpcode == null ? -1 : (Integer) atOpcode;
+                    }
+                    case "remap" -> remap = (Boolean) value;
                     default -> {
                     }
                 }
             }
-            return new Redirect(method.name, selector, target, require, allow, stateRead(method));
+            return new Redirect(method.name, selector, target, require, allow, stateRead(method), opcode, remap, method.access);
         }).toList();
     }
 
