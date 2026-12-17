@@ -39,7 +39,13 @@ public final class CobblemonQuestsMixinPlugin implements IMixinConfigPlugin {
         }
         List<String> misfits = new ArrayList<>();
         try {
-            misfits.addAll(DexShape.progressMisfits(read(CobblemonQuestsContract.PROGRESS.replace('/', '.'))));
+            List<String> progressMisfits = DexShape.progressMisfits(read(CobblemonQuestsContract.PROGRESS.replace('/', '.')));
+            if (!progressMisfits.isEmpty()) {
+                // A Cobblemon before 1.8 still has the names Cobblemon Quests reads: nothing to patch, nothing wrong.
+                LOG.info("Cobblemon Quests {}: Cobblemon's Pokédex states are not 1.8's ({}): {} stays as it ships",
+                        version(), String.join("; ", progressMisfits), targetClassName);
+                return false;
+            }
             ClassNode target = read(targetClassName);
             for (Site site : CobblemonQuestsContract.SITES) {
                 if (site.owner().equals(targetClassName)) {
