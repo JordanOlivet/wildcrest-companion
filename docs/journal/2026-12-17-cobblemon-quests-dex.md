@@ -38,3 +38,9 @@
 ## Review
 
 An agent without this session's context reviewed the diff (deep: a mixin into another mod). No blocking defect; it checked the four reads against the jar, the mixin semantics, and that the plugin's read of Cobblemon's enum defines no class. Fixed: the listing's environment and dependency fields named neither Cobblemon Quests nor Starter Kit; a Cobblemon 1.7 now gets an info line instead of a warning that blamed Cobblemon Quests; the mixin test also holds each redirect's opcode, the handler's instance form and `remap = false`; this journal's account of the scan; `STATUS.md` says 0.3.1 is not released. Left: the listing's CobbleTracker project id predates this change and is another mod's public id.
+
+## Release
+
+- The user played the branch's jar in Wildcrest's bench before the merge: a starter chosen through Cobblemon's own screen, no crash, and "Ten new friends" counted a catch once its two quests before were done (2026-12-18). That closes the starter screen of "Not verified".
+- Merged by the user as PR 10 (2026-12-18). The user's word for the release: "c'est merge, fais la release 0.3.1". The changelog the workflow builds from the commits since `v0.3.0` lists two fixes, both of code new in 0.3.1.
+- Tag `v0.3.1` on `a93cf91`, pushed at 01:25. The release run 50192189259: settings (`CURSEFORGE_ID and CURSEFORGE_TOKEN are set`), build, `Publish Fabric` (`Successfully published the assets to CurseForge`) and `GitHub Release` (`prerelease: false`) all succeeded; the release holds `wildcrest_companion-1.21.1-0.3.1.jar`.

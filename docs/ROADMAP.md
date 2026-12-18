@@ -2,15 +2,15 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
-## v0.3.1
-
-- [x] R-8 Cobblemon Quests 1.2.0 with Cobblemon 1.8: its Pokédex listener reads two progress states Cobblemon 1.8 renamed (`CAUGHT` is `OWNED`, `ENCOUNTERED` is `SEEN`), and the server stops at the first Pokédex change, a starter chosen included (ADR-009, `docs/journal/2026-12-17-cobblemon-quests-dex.md`); seen in the Wildcrest bench: a Pokémon given and one caught, the catch counted by the quest
-
 ## Not scheduled
 
 ## Dropped
 
 ## Released
+
+### v0.3.1 (2026-12-18, tag `v0.3.1`)
+
+- [x] R-8 Cobblemon Quests 1.2.0 with Cobblemon 1.8: its Pokédex listener reads two progress states Cobblemon 1.8 renamed (`CAUGHT` is `OWNED`, `ENCOUNTERED` is `SEEN`), and the server stops at the first Pokédex change, a starter chosen included (ADR-009, `docs/journal/2026-12-17-cobblemon-quests-dex.md`); seen in the Wildcrest bench: a Pokémon given and one caught, the catch counted by the quest
 
 ### v0.3.0 (2026-12-15, tag `v0.3.0`)
 
