@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "plugin": "io.lakio.wildcrest.companion.mountmodels.MountModelsMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "CobblemonModelLoaderMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

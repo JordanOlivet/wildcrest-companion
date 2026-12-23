@@ -24,12 +24,12 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /** Resource packs held in memory, the lowest first, answering as the game's resource manager does for one file. */
-final class FakeResources implements ResourceManager {
+public final class FakeResources implements ResourceManager {
 
     private final Map<String, Map<ResourceLocation, String>> packs = new LinkedHashMap<>();
 
     /** Adds a file to a pack; a pack named for the first time goes above the packs already there. */
-    FakeResources file(String pack, String location, String content) {
+    public FakeResources file(String pack, String location, String content) {
         packs.computeIfAbsent(pack, id -> new LinkedHashMap<>()).put(ResourceLocation.parse(location), content);
         return this;
     }
