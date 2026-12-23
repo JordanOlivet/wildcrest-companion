@@ -21,7 +21,8 @@
     "mixins": [
         "${mod_id}.mixins.json",
         "${mod_id}.starterkit.mixins.json",
-        "${mod_id}.cobblemonquests.mixins.json"
+        "${mod_id}.cobblemonquests.mixins.json",
+        "${mod_id}.mountmodels.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
@@ -36,7 +37,8 @@
             "dependencies": [
                 "cobbletracker(optional)",
                 "starterkit(optional){curseforge:starter-kit}",
-                "cobblemon_quests(optional){curseforge:cobblemon-quests}"
+                "cobblemon_quests(optional){curseforge:cobblemon-quests}",
+                "mr_cobblemon_journeymounts(optional){curseforge:cobblemon-journey-mounts}"
             ]
         }
     }

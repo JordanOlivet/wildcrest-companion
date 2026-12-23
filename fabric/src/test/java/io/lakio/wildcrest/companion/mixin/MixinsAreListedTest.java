@@ -28,7 +28,7 @@ class MixinsAreListedTest {
 
     /** Every mixin configuration fabric.mod.json names: the mod's own, and those of the patches that apply where they fit. */
     private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
-            "/wildcrest_companion.cobblemonquests.mixins.json"};
+            "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json"};
 
     @Test
     void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
@@ -79,6 +79,18 @@ class MixinsAreListedTest {
             assertTrue(configuration.getAsJsonArray("client").toString().contains("\"StarterKitChooserMixin\""));
             assertFalse(configuration.has("mixins"), "no mixin of this configuration for both sides");
             assertEquals("io.lakio.wildcrest.companion.starterkit.StarterKitMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theMountModelsMixinIsForTheClientOnlyAndGoesThroughItsPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.mountmodels.mixins.json")) {
+            assertTrue(bytes != null, "the mount models' mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // Cobblemon's model loader is a client class; and only the plugin keeps a changed loader from stopping the game (ADR-010).
+            assertTrue(configuration.getAsJsonArray("client").toString().contains("\"CobblemonModelLoaderMixin\""));
+            assertFalse(configuration.has("mixins"), "no mixin of this configuration for both sides");
+            assertEquals("io.lakio.wildcrest.companion.mountmodels.MountModelsMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 }

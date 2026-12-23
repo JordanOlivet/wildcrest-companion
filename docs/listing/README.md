@@ -30,8 +30,8 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | CurseForge project | its id is the repository variable `CURSEFORGE_ID` (ADR-005) |
 | Class | Mods |
 | Categories | set by the user in the project's form |
-| Environment | client and server: the client for the language mix and the kit chooser, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated, the side that generates the world for Witchery's trees, the server (or the client in single player) for Cobblemon Quests |
+| Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated, the side that generates the world for Witchery's trees, the server (or the client in single player) for Cobblemon Quests |
 | License | LGPL-3.0-only |
 | Source, issues | the repository; its issue tracker |
-| Dependencies | none required; CobbleTracker (CurseForge project `1628706`), Starter Kit and Cobblemon Quests as optional ones; Witchery's trees use Fabric API's biome module, which Witchery requires |
+| Dependencies | none required; CobbleTracker (CurseForge project `1628706`), Starter Kit, Cobblemon Quests and Cobblemon Journey Mounts as optional ones; Witchery's trees use Fabric API's biome module, which Witchery requires |
 | Icon | the Wildcrest pack's icon for now (the user, 2026-12-12); the mod has none of its own |
