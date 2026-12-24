@@ -65,7 +65,7 @@ class SeatGraftTest {
     @Test
     void aMalformedBoneIsRefused() {
         String fine = model("{\"name\":\"body\"}", SEAT);
-        for (String bone : new String[] {"5", "{}", "{\"name\":\"tail\",\"locators\":null}", "{\"name\":\"tail\",\"locators\":[]}"}) {
+        for (String bone : new String[] {"5", "{}", "{\"name\":null}", "{\"name\":{}}", "{\"name\":\"tail\",\"locators\":null}", "{\"name\":\"tail\",\"locators\":[]}"}) {
             assertThrows(IllegalArgumentException.class, () -> SeatGraft.graft(model("{\"name\":\"body\"}", bone), fine), bone);
         }
     }

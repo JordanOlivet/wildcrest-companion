@@ -21,9 +21,9 @@ Wildcrest's R-50. The decision and its reasons are in ADR-010.
 
 ## Verified
 
-- Bench, this branch's jar (its hash compared), Cobblemon Journey Mounts 1.7.2, Cobblemon 1.8.4: the log says `repaired 56 models of Cobblemon Journey Mounts`. Alolan Persian, Hisuian Typhlosion, Hisuian Zoroark, Talonflame, Mega Pidgeot, Pidgeot, Nidoking, Skarmory, Tyranitar, Absol, Greninja and Golbat are drawn right, and the player stays in the world.
+- Bench, this branch's jar before the second review's fix, which only widens a catch (its hash compared), Cobblemon Journey Mounts 1.7.2, Cobblemon 1.8.4: the log says `repaired 56 models of Cobblemon Journey Mounts`. Alolan Persian, Hisuian Typhlosion, Hisuian Zoroark, Talonflame, Mega Pidgeot, Pidgeot, Nidoking, Skarmory, Tyranitar, Absol, Greninja and Golbat are drawn right, and the player stays in the world.
 - The grafted seats, with a test datapack (see below), on Pokémon the player owns. Height of the rider above the mount's feet, in blocks: Greninja 0.35, Talonflame 0.39, Alolan Persian 0.53, Pidgeot 0.57, Primarina 0.91, Turtonator 2.18, Hisuian Typhlosion 2.45, Hisuian Zoroark 3.13, Tyranitar 4.24. The pictures show the rider on the back of each.
-- Each new test was seen failing, with faults planted in the code.
+- Each new test was seen failing: faults planted in the code they cover, in three rounds (18, 15 and 3 failures), the files restored after each. The null and object names of `aMalformedBoneIsRefused` were written before their fix.
 
 ## Found beside it: the rider stands at the mount's feet
 
@@ -31,7 +31,7 @@ On the mod's mounts, repaired or not, the rider is placed at the mount's feet, n
 
 ## Not verified
 
-- The other 44 repaired models were not looked at in the game; the jar test covers them.
+- 42 of the 56 repaired models were not looked at in the game (12 drawn, plus Primarina and Turtonator ridden); the jar test covers them.
 - The mount was made with `/ride`, not with Cobblemon's interaction wheel.
 - `lucario_alpha`: its layer probably lands wrong on the mod's Lucario. Not looked at.
 - Mega Pidgeot has riding data of its own with no seat, so it is not rideable, before or after this change.
@@ -39,4 +39,8 @@ On the mod's mounts, repaired or not, the rider is placed at the mount's feet, n
 
 ## Review
 
-One review by an agent without the author's context, before the bench. Fixed: the incomplete list, a crash on a malformed bone, documentation. Kept: no log line when nothing is repaired, since the absence of the `repaired` line shows it.
+Two reviews by agents without the author's context.
+
+The first, before the bench. Fixed: the incomplete list, a crash on a malformed bone, documentation. Kept: no log line when nothing is repaired, since the absence of the `repaired` line shows it.
+
+The second, on the whole branch after the bench. It compared the 332 replaced models by itself and found the same list. Fixed: a bone whose name is null or an object escaped the fallback and could break the load of the models; claims of the contract's Javadoc, of the listing and of this file. Kept: Fearow's copy lacks `head_ai`, so it probably loses its head tracking, without a crash.

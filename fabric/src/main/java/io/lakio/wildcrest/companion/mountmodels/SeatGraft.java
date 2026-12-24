@@ -25,7 +25,7 @@ final class SeatGraft {
     static String graft(String original, String mount) {
         try {
             return grafted(original, mount);
-        } catch (IllegalStateException | NullPointerException | ClassCastException malformed) {
+        } catch (IllegalStateException | NullPointerException | ClassCastException | UnsupportedOperationException malformed) {
             // Gson's answers to a bone, a name or a list of locators of another kind than the format's.
             throw new IllegalArgumentException("a bone is malformed", malformed);
         }
