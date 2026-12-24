@@ -2,15 +2,15 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
-## v0.3.2
-
-- [x] R-9 Cobblemon Journey Mounts' models that no longer fit Cobblemon 1.8: three disconnect the player who sees them, one crashes the game, one is invisible, the others wear a skin made for another model (ADR-010, `docs/journal/2026-12-24-journey-mounts-models.md`; Wildcrest's R-50); seen in the Wildcrest bench: twelve of them drawn right, nine ridden with a test datapack that names the mod's seats
-
 ## Not scheduled
 
 ## Dropped
 
 ## Released
+
+### v0.3.2 (2026-12-24, tag `v0.3.2`)
+
+- [x] R-9 Cobblemon Journey Mounts' models that no longer fit Cobblemon 1.8: three disconnect the player who sees them, one crashes the game, one is invisible, the others wear a skin made for another model (ADR-010, `docs/journal/2026-12-24-journey-mounts-models.md`; Wildcrest's R-50); seen in the Wildcrest bench: twelve of them drawn right, nine ridden with a test datapack that names the mod's seats
 
 ### v0.3.1 (2026-12-18, tag `v0.3.1`)
 
