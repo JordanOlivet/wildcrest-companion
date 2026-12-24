@@ -4,7 +4,8 @@ import java.util.Set;
 
 /**
  * What the repair of Cobblemon Journey Mounts' models relies on, read from Cobblemon Journey Mounts 1.7.2,
- * Cobblemon 1.8.4 and Mega Showdown 1.8.4 (ADR-010). {@code MountModelsJarTest} holds these values against the jars.
+ * Cobblemon 1.8.4 and Mega Showdown 1.8.4 (ADR-010). {@code MountModelsJarTest} holds {@link #OUTDATED}
+ * and the seats against the jars; the names Cobblemon's code asks for, behind {@link #MISNAMED}, were read by hand.
  */
 public final class MountModelsContract {
 

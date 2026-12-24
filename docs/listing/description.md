@@ -64,7 +64,8 @@ Cobblemon Quests 1.2.0 was made for Cobblemon 1.7. With Cobblemon 1.8, the game 
 
 Cobblemon Journey Mounts 1.7.2 replaces Pokémon models to add a seat, and 56 of them no longer fit Cobblemon 1.8 or Mega Showdown. An Alolan Persian, a Hisuian Typhlosion or a Hisuian Zoroark in sight sends the player out of the world, a Mega Pidgeot crashes the game, and a Talonflame is invisible; the others wear a skin made for another model.
 
-- With both mods installed, each of them becomes the current model with the mod's seat on it. The log says `repaired 56 models of Cobblemon Journey Mounts` (fewer without Mega Showdown).
+- With both mods installed, each of them becomes the current model with the mod's seat on it; Mega Swampert, Mega Altaria and the Hisuian Goodra keep the seats their current model comes with. The log says `repaired 56 models of Cobblemon Journey Mounts` (fewer without Mega Showdown).
+- It repairs the models only. With Cobblemon 1.8.4, the rider of Cobblemon Journey Mounts' mounts can stand at their feet instead of on their back, repaired or not.
 - A resource pack that changes one of these models still wins.
 - Without Cobblemon Journey Mounts, that part does nothing.
 
