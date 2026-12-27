@@ -27,7 +27,7 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | Field | Value |
 |---|---|
 | Name | Wildcrest Companion |
-| CurseForge project | its id is the repository variable `CURSEFORGE_ID` (ADR-005) |
+| CurseForge project | its id is the repository secret `CURSEFORGE_ID` (ADR-012) |
 | Class | Mods |
 | Categories | set by the user in the project's form |
 | Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated, the side that generates the world for Witchery's trees, the server (or the client in single player) for Cobblemon Quests and the riders' seats |

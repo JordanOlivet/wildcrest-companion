@@ -3,8 +3,8 @@ name: 'Release'
 # Push a tag v<gradle.properties version>[-<pre-release>] (ADR-005, e.g. v0.2.0) to build the jar at that
 # version and publish it to CurseForge and a GitHub Release, through the shared workflow (as Heatsink and
 # Krios do). A tag without a pre-release label publishes as a release, -alpha.N as alpha, -beta.N / -rc.N
-# as beta. Needs the repository variable CURSEFORGE_ID (the project's id, not its slug) and the
-# repository secret CURSEFORGE_TOKEN.
+# as beta. Needs the repository secrets CURSEFORGE_ID (the project's id, not its slug; a secret, so
+# that the public log masks it, ADR-012) and CURSEFORGE_TOKEN.
 #
 # Run it by hand (Actions > Release > Run workflow) to publish an existing tag again: to CurseForge when
 # the upload failed, or the GitHub Release, off by default there (it exists).
@@ -36,7 +36,7 @@ jobs:
     steps:
       - name: The id and the token are set when CurseForge is asked for
         env:
-          ID: ${{ vars.CURSEFORGE_ID }}
+          ID: ${{ secrets.CURSEFORGE_ID }}
           TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           CURSEFORGE: ${{ github.event_name == 'push' || inputs.curseforge }}
         run: |
@@ -46,7 +46,7 @@ jobs:
           fi
           missing=0
           if [ -z "$ID" ]; then
-            echo "::error::The repository variable CURSEFORGE_ID is not set: nothing would reach CurseForge"
+            echo "::error::The repository secret CURSEFORGE_ID is not set: nothing would reach CurseForge"
             missing=1
           fi
           if [ -z "$TOKEN" ]; then
@@ -67,10 +67,10 @@ jobs:
       tag: ${{ inputs.tag || github.ref_name }}
       mod-name: 'Wildcrest Companion'
       game-versions: 1.21.1
-      # An empty id skips the store: a run by hand with CurseForge unticked.
-      curseforge-id: ${{ (github.event_name == 'push' || inputs.curseforge) && vars.CURSEFORGE_ID || '' }}
       github-release: ${{ github.event_name == 'push' || inputs.github-release }}
       targets: >-
         [{"loader":"fabric","label":"Fabric","files":"fabric/build/libs/wildcrest_companion-*.jar"}]
     secrets:
+      # An empty id skips the store: a run by hand with CurseForge unticked.
+      curseforge-id: ${{ (github.event_name == 'push' || inputs.curseforge) && secrets.CURSEFORGE_ID || '' }}
       curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}

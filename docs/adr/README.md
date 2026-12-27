@@ -12,10 +12,11 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [002](002-the-check-and-ci.md) | The check and CI: ratchet, Error Prone, ruff, no layout formatter, the shared workflow | 2026-12-09 | active |
 | [003](003-cobbletracker-announcements-per-player.md) | CobbleTracker announcements in each player's language: a token in the templates, a required mixin | 2026-12-09 | active |
 | [004](004-languages-mixed-by-family.md) | Languages mixed by family of texts: rules and choice packs in the modpack, a client mixin on the game's language loader | 2026-12-09 | active |
-| [005](005-releases-by-tag-published-by-ci.md) | Releases by tag, published by CI to CurseForge and a GitHub Release; a public repository; patched mods shown as optional on the store | 2026-12-12 | active |
+| [005](005-releases-by-tag-published-by-ci.md) | Releases by tag, published by CI to CurseForge and a GitHub Release; a public repository; patched mods shown as optional on the store | 2026-12-12 | active, amended by 012 |
 | [006](006-starter-kit-chooser-in-each-players-language.md) | Starter Kit's kit chooser in each player's language: keys the pack fills, a client patch that applies where it fits | 2026-12-12 | active |
 | [007](007-attribute-modifiers-mekanism-cancels.md) | The attribute modifiers Mekanism Fabricated cancels (TieredZ, Thermoo, Eternal Starlight) given back through its own event, while its mixin keeps that shape | 2026-12-13 | active |
 | [008](008-witchery-trees-placed-by-the-mod.md) | Witchery's trees and witch circles placed by the mod, rarely, with the three placed features it needs; Fabric API's biome module compiled against | 2026-12-15 | active |
 | [009](009-cobblemon-quests-reads-cobblemon-18-states.md) | Cobblemon Quests 1.2.0 reads Cobblemon 1.8's renamed Pokédex states: a patch that applies where it fits | 2026-12-17 | active |
 | [010](010-journey-mounts-models-repaired.md) | Cobblemon Journey Mounts' 56 faulty models replaced at load by the originals with the mod's seat: a client patch that applies where it fits | 2026-12-24 | active, amended by 011 |
 | [011](011-riding-seats-without-a-name-named.md) | Cobblemon's riding seats without a name get the `seat_<rank>` Cobblemon means them to have: a patch that applies where it fits | 2026-12-27 | active |
+| [012](012-the-curseforge-id-is-a-secret.md) | The CurseForge project id is a repository secret, so the public logs mask it | 2026-12-27 | active |
