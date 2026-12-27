@@ -75,6 +75,15 @@ With Cobblemon 1.8.4, a mount whose data does not name its seats carries its rid
 - With this mod, such a seat gets the name Cobblemon means it to have, and the rider sits on it, as long as the model has that seat (the second one of Cobblemon Journey Mounts' Cloyster is missing). It holds for any mod or datapack that adds mounts this way.
 - It applies only while Cobblemon keeps the shape it was written against, and writes `patched Cobblemon <version>: ...` to the log at launch, or a warning that says what changed.
 
+### Charm's kiln
+
+With Charm Forked 7.0.42 and Aether installed, a right-click on Charm's kiln opens nothing.
+
+- With this mod the kiln opens and fires, whichever mod starts first.
+- An item taken from the kiln with a shift-click gives Charm's advancement, as a plain click does.
+- It applies only while Charm's kiln keeps the shape it was written against, and writes `patched Charm <version>: ...` to the log at launch, or a warning that says what changed. The server and its players both need this mod.
+- Without Charm, that part does nothing.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -127,14 +136,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0 and Cobblemon Journey Mounts 1.7.2, on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2 and Charm Forked 7.0.42 (with Aether 1.5.11), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
 - Not run: a dedicated server; a CobbleTracker before or after 1.2.1; two riders on one mount; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
-- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, where the server runs for Cobblemon Quests and the riders' seats, and where the world is generated for Witchery's trees (the server, or the client in single player).
-- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests and Cobblemon Journey Mounts are optional.
+- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses and Charm's kiln, where the server runs for Cobblemon Quests and the riders' seats, and where the world is generated for Witchery's trees (the server, or the client in single player).
+- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts and Charm are optional.
 - LGPL-3.0-only: use it in any modpack.
 
 ## Feedback

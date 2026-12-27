@@ -2,6 +2,10 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
+## v0.3.4
+
+- [x] R-11 Charm's kiln opens, and counts an item taken with a shift-click (ADR-013, `docs/journal/2026-12-27-charm-kiln.md`; Wildcrest's R-54); seen in the Wildcrest bench
+
 ## Not scheduled
 
 ## Dropped
