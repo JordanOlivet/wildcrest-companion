@@ -20,6 +20,6 @@ The decision and its reasons are in ADR-012.
 
 - The release of 0.3.4 on 2026-12-28 (run 52187191651): uploaded to CurseForge with the secret, and the id is on no line of the run's log.
 
-## Left to do
+## Closed
 
-- Delete the repository variable `CURSEFORGE_ID`, which nothing reads any more.
+- The repository variable `CURSEFORGE_ID`, which nothing read any more, was deleted on 2026-12-28 (the user's word).
