@@ -29,7 +29,7 @@ class MixinsAreListedTest {
     /** Every mixin configuration fabric.mod.json names: the mod's own, and those of the patches that apply where they fit. */
     private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
             "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
-            "/wildcrest_companion.mountseats.mixins.json"};
+            "/wildcrest_companion.mountseats.mixins.json", "/wildcrest_companion.charmkiln.mixins.json"};
 
     @Test
     void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
@@ -115,6 +115,18 @@ class MixinsAreListedTest {
             // The server sends the seats' names, dedicated or in single player: listed for the client only, a dedicated server would send empty ones (ADR-011).
             assertTrue(configuration.getAsJsonArray("mixins").toString().contains("\"CobblemonRidingPropertiesMixin\""));
             assertEquals("io.lakio.wildcrest.companion.mountseats.MountSeatsMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theKilnMixinsAreForBothSidesAndGoThroughTheirPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.charmkiln.mixins.json")) {
+            assertTrue(bytes != null, "the kiln's mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server and the client each build the kiln's menu, and send each other the recipe book types in the enum's order (ADR-013).
+            assertEquals(2, configuration.getAsJsonArray("mixins").size());
+            assertFalse(configuration.has("client"), "no mixin of this configuration for the client only");
+            assertEquals("io.lakio.wildcrest.companion.charmkiln.CharmKilnMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 }

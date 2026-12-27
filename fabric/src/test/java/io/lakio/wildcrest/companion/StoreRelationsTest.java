@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.lakio.wildcrest.companion.charmkiln.CharmKilnContract;
 import io.lakio.wildcrest.companion.cobblemonquests.CobblemonQuestsContract;
 import io.lakio.wildcrest.companion.cobbletracker.CobbleTrackerContract;
 import io.lakio.wildcrest.companion.mountmodels.MountModelsContract;
@@ -30,10 +31,10 @@ class StoreRelationsTest {
 
     @Test
     void everyPatchedModIsPublishedAsAnOptionalDependency() throws IOException {
-        // A mod the mixins patch, bounded by "breaks" (CobbleTracker) or applied where it fits (Starter Kit, ADR-006; Cobblemon Quests, ADR-009; Cobblemon Journey Mounts, ADR-010; Cobblemon, ADR-011).
+        // A mod the mixins patch, bounded by "breaks" (CobbleTracker) or applied where it fits (Starter Kit, ADR-006; Cobblemon Quests, ADR-009; Cobblemon Journey Mounts, ADR-010; Cobblemon, ADR-011; Charm, ADR-013).
         Set<String> published = published(metadata());
         for (String mod : new String[] {CobbleTrackerContract.MOD_ID, StarterKitContract.MOD_ID, CobblemonQuestsContract.MOD_ID,
-                MountModelsContract.MOD_ID, MountSeatsContract.MOD_ID}) {
+                MountModelsContract.MOD_ID, MountSeatsContract.MOD_ID, CharmKilnContract.MOD_ID}) {
             String optional = mod + "(optional)";
             assertTrue(published.stream().anyMatch(relation -> relation.equals(optional) || relation.startsWith(optional + "{")),
                     "custom.mc-publish.dependencies holds \"" + optional + "\"; found " + published);
