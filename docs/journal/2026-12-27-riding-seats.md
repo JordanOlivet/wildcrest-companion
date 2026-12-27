@@ -23,6 +23,7 @@ Wildcrest's R-53. The decision and its reasons are in ADR-011.
 - Bench, this branch's jar (its hash compared), Cobblemon Journey Mounts 1.7.2, Cobblemon 1.8.4, no datapack: the log says `patched Cobblemon 1.8.4+1.21.1: ...` at launch, then `naming the riding seats Cobblemon left without a name` in the world.
 - Height of the rider above the mount's feet, in blocks, `/ride` on owned Pokémon, 0 before on the mounts of the mod: Ninetales 0.55, common Typhlosion 1.25, Tyranitar 3.04 to 3.28, Alolan Persian 0.47, Hisuian Zoroark 2.02 to 2.19, Talonflame 0.33 to 0.37, Greninja 0.31, Turtonator 1.21 to 1.27, Cloyster 1.11, Mewtwo 1.65, Lucario 0.56. Cobblemon's own Charizard: 1.30. Pictures taken from behind show the rider on the back of nine of them.
 - Mounted through Cobblemon's interaction wheel (sneak and right-click the Pokémon, then the wheel's west button): Ninetales 0.47, Tyranitar 3.00. R-9 had left the wheel not verified.
+- The released 0.3.3 jar, installed from CurseForge (its sha256 is the GitHub release's), played by the user in the bench on 2026-12-27 on Ninetales, Typhlosion and Tyranitar: "C'est bon pour les trois".
 
 ## Not verified
 
