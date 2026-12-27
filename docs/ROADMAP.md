@@ -4,11 +4,13 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 ## Not scheduled
 
-- [x] R-10 Riders on the back of their mount: Cobblemon 1.8.4's riding seats without a name get the name it means them to have (ADR-011, `docs/journal/2026-12-27-riding-seats.md`; Wildcrest's R-53); seen in the Wildcrest bench: eleven mounts ridden, two of them through the interaction wheel
-
 ## Dropped
 
 ## Released
+
+### v0.3.3 (2026-12-27, tag `v0.3.3`)
+
+- [x] R-10 Riders on the back of their mount: Cobblemon 1.8.4's riding seats without a name get the name it means them to have (ADR-011, `docs/journal/2026-12-27-riding-seats.md`; Wildcrest's R-53); seen in the Wildcrest bench: eleven mounts ridden, two of them through the interaction wheel
 
 ### v0.3.2 (2026-12-24, tag `v0.3.2`)
 
