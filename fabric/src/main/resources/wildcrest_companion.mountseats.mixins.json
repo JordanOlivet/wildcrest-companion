@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "plugin": "io.lakio.wildcrest.companion.mountseats.MountSeatsMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "CobblemonRidingPropertiesMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
