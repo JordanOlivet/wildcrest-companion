@@ -18,6 +18,8 @@ The decision and its reasons are in ADR-012.
 - `actionlint` on both workflows, `uv run tools/check.py` (6 steps), CI green.
 - A run by hand on `main`, tag `v0.3.3`, CurseForge and GitHub Release unticked (run 52142691993): the log shows `ID: ***`, the id is on no line, the publish jobs are skipped.
 
-## Not verified
+- The release of 0.3.4 on 2026-12-28 (run 52187191651): uploaded to CurseForge with the secret, and the id is on no line of the run's log.
 
-- The upload to CurseForge with the secret, and the log of that job: the next release shows both. The repository variable `CURSEFORGE_ID` goes after it.
+## Left to do
+
+- Delete the repository variable `CURSEFORGE_ID`, which nothing reads any more.
