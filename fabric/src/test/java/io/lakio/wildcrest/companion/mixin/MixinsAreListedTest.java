@@ -28,7 +28,8 @@ class MixinsAreListedTest {
 
     /** Every mixin configuration fabric.mod.json names: the mod's own, and those of the patches that apply where they fit. */
     private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
-            "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json"};
+            "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
+            "/wildcrest_companion.mountseats.mixins.json"};
 
     @Test
     void everyMixinClassIsInTheConfiguration() throws IOException, URISyntaxException {
@@ -58,6 +59,18 @@ class MixinsAreListedTest {
         }
         assertFalse(classes.isEmpty(), "compiled mixin classes in " + compiled);
         assertEquals(classes, listed);
+    }
+
+    @Test
+    void everyConfigurationIsInTheModsMetadata() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/fabric.mod.json");
+                Reader json = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+            Set<String> loaded = new TreeSet<>();
+            for (JsonElement name : JsonParser.parseReader(json).getAsJsonObject().getAsJsonArray("mixins")) {
+                loaded.add("/" + name.getAsString());
+            }
+            assertEquals(new TreeSet<>(Set.of(CONFIGURATIONS)), loaded);
+        }
     }
 
     @Test
@@ -91,6 +104,17 @@ class MixinsAreListedTest {
             assertTrue(configuration.getAsJsonArray("client").toString().contains("\"CobblemonModelLoaderMixin\""));
             assertFalse(configuration.has("mixins"), "no mixin of this configuration for both sides");
             assertEquals("io.lakio.wildcrest.companion.mountmodels.MountModelsMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theMountSeatsMixinIsForBothSidesAndGoesThroughItsPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.mountseats.mixins.json")) {
+            assertTrue(bytes != null, "the mount seats' mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server sends the seats' names, dedicated or in single player: listed for the client only, a dedicated server would send empty ones (ADR-011).
+            assertTrue(configuration.getAsJsonArray("mixins").toString().contains("\"CobblemonRidingPropertiesMixin\""));
+            assertEquals("io.lakio.wildcrest.companion.mountseats.MountSeatsMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 }

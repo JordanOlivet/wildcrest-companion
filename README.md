@@ -20,6 +20,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 
 - **Cobblemon Quests with Cobblemon 1.8.** Cobblemon Quests 1.2.0 reads two Pokédex states Cobblemon 1.8 renamed, and the server stops at the first Pokédex change, a starter chosen included. With this mod, it reads their new names. The patch applies only while both mods keep the shape it was written against.
 
+- **Riders on the back of their Cobblemon mount.** Cobblemon 1.8.4 leaves a riding seat without a name when the species file gives none, and the rider then stays at the mount's feet: the case of every mount of Cobblemon Journey Mounts 1.7.2. With this mod, such a seat gets the name Cobblemon's own code means it to have (ADR-011).
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json
