@@ -2,6 +2,10 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
+## v0.3.5
+
+- [~] R-12 The End no longer freezes the server under C2ME: Better End's features that share a field between threads run one at a time, and Cobbleloots reads no block outside the world while a chunk is being finished (Wildcrest's R-41)
+
 ## Not scheduled
 
 ## Dropped
