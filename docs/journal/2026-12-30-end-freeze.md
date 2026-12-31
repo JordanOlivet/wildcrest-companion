@@ -37,6 +37,8 @@ The bench, Wildcrest's pack with zfastnoise 1.0.14, Better End 21.0.11, Cobblelo
 
 ## Not verified
 
+Listed to the user, who then had the version published (2026-12-31).
+
 - A player who flies there: the bench teleports the player, who falls into the void, and Chunky generates without them.
 - A dedicated server.
 - A world that already met the fault: a chunk that failed should be generated again.

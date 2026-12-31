@@ -2,15 +2,15 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
-## v0.3.5
-
-- [x] R-12 The End no longer freezes the server under C2ME: Better End's features that share a field between threads run one at a time, its mountains and lakes keep their heights in a map made for several threads, and Cobbleloots reads no block outside the world while a chunk is being finished (ADR-014, `docs/journal/2026-12-30-end-freeze.md`; Wildcrest's R-41); seen in the Wildcrest bench: 21 areas of the outer End, 78,141 chunks, none failed
-
 ## Not scheduled
 
 ## Dropped
 
 ## Released
+
+### v0.3.5 (2026-12-31, tag `v0.3.5`)
+
+- [x] R-12 The End no longer freezes the server under C2ME: Better End's features that share a field between threads run one at a time, its mountains and lakes keep their heights in a map made for several threads, and Cobbleloots reads no block outside the world while a chunk is being finished (ADR-014, `docs/journal/2026-12-30-end-freeze.md`; Wildcrest's R-41); seen in the Wildcrest bench: 21 areas of the outer End, 78,141 chunks, none failed
 
 ### v0.3.4 (2026-12-28, tag `v0.3.4`)
 
