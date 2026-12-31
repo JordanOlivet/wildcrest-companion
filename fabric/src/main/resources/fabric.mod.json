@@ -24,7 +24,8 @@
         "${mod_id}.cobblemonquests.mixins.json",
         "${mod_id}.mountmodels.mixins.json",
         "${mod_id}.mountseats.mixins.json",
-        "${mod_id}.charmkiln.mixins.json"
+        "${mod_id}.charmkiln.mixins.json",
+        "${mod_id}.endfreeze.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
@@ -42,7 +43,9 @@
                 "cobblemon(optional)",
                 "cobblemon_quests(optional){curseforge:cobblemon-quests}",
                 "mr_cobblemon_journeymounts(optional){curseforge:cobblemon-journey-mounts}",
-                "charm(optional){curseforge:charm-forked}"
+                "charm(optional){curseforge:charm-forked}",
+                "betterend(optional)",
+                "cobbleloots(optional)"
             ]
         }
     }
