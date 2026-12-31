@@ -21,3 +21,4 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [011](011-riding-seats-without-a-name-named.md) | Cobblemon's riding seats without a name get the `seat_<rank>` Cobblemon means them to have: a patch that applies where it fits | 2026-12-27 | active |
 | [012](012-the-curseforge-id-is-a-secret.md) | The CurseForge project id is a repository secret, so the public logs mask it | 2026-12-27 | active |
 | [013](013-charms-kiln-opens.md) | Charm's kiln opens whatever mod starts first, and a shift-click on its result counts: patches that apply where they fit | 2026-12-27 | active |
+| [014](014-the-end-does-not-freeze.md) | The End does not freeze the server under C2ME: Better End's shared features place one at a time, Cobbleloots reads no block outside the world; patches that apply where they fit | 2026-12-30 | active |

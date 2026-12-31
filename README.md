@@ -23,6 +23,7 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 - **Riders on the back of their Cobblemon mount.** Cobblemon 1.8.4 leaves a riding seat without a name when the species file gives none, and the rider then stays at the mount's feet: the case of every mount of Cobblemon Journey Mounts 1.7.2. With this mod, such a seat gets the name Cobblemon's own code means it to have (ADR-011).
 
 - **Charm's kiln opens.** Charm 7.0.42-forked's kiln opens no screen when another mod, such as Aether, starts before Charm and uses the game's recipe book types. With this mod it opens whatever the order, and a fired item taken with a shift-click gives Charm's advancement as a plain click does (ADR-013).
+- **The End does not freeze.** Under C2ME, Better End 21.0.11's wall and hanging plants, its mountains and its lakes can fail a chunk, and Cobbleloots with Lithium can make the server wait for the chunk it is finishing: the server freezes for good. With this mod, those plants place one at a time, the mountains and lakes keep their heights in a map made for several threads, and Cobbleloots reads no block outside the world (ADR-014).
 
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 

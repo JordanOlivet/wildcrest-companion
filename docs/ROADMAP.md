@@ -4,7 +4,7 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 ## v0.3.5
 
-- [~] R-12 The End no longer freezes the server under C2ME: Better End's features that share a field between threads run one at a time, and Cobbleloots reads no block outside the world while a chunk is being finished (Wildcrest's R-41)
+- [x] R-12 The End no longer freezes the server under C2ME: Better End's features that share a field between threads run one at a time, its mountains and lakes keep their heights in a map made for several threads, and Cobbleloots reads no block outside the world while a chunk is being finished (ADR-014, `docs/journal/2026-12-30-end-freeze.md`; Wildcrest's R-41); seen in the Wildcrest bench: 21 areas of the outer End, 78,141 chunks, none failed
 
 ## Not scheduled
 
