@@ -2,6 +2,10 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
+## v0.3.6
+
+- [~] R-13 A rare wild Pokémon stays ten minutes before Cobblemon can remove it (ADR-015; Wildcrest's R-11, E.4b); left: seen in the Wildcrest bench
+
 ## Not scheduled
 
 ## Dropped

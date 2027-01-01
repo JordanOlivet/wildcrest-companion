@@ -25,7 +25,8 @@
         "${mod_id}.mountmodels.mixins.json",
         "${mod_id}.mountseats.mixins.json",
         "${mod_id}.charmkiln.mixins.json",
-        "${mod_id}.endfreeze.mixins.json"
+        "${mod_id}.endfreeze.mixins.json",
+        "${mod_id}.rarestay.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",

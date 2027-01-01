@@ -43,6 +43,13 @@ class StoreRelationsTest {
         }
     }
 
+    /** Gradle reads gradle.properties as ISO-8859-1: an accent typed there reaches the mod list as two wrong characters. */
+    @Test
+    void theDescriptionKeepsItsAccents() throws IOException {
+        String description = metadata().get("description").getAsString();
+        assertTrue(description.contains("wild Pok\u00e9mon"), description);
+    }
+
     private static JsonObject metadata() throws IOException {
         try (InputStream bytes = StoreRelationsTest.class.getResourceAsStream("/fabric.mod.json")) {
             assertTrue(bytes != null, "fabric.mod.json among the resources");

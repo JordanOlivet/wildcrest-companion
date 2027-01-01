@@ -36,7 +36,7 @@ class MixinsAreListedTest {
     private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
             "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
             "/wildcrest_companion.mountseats.mixins.json", "/wildcrest_companion.charmkiln.mixins.json",
-            "/wildcrest_companion.endfreeze.mixins.json"};
+            "/wildcrest_companion.endfreeze.mixins.json", "/wildcrest_companion.rarestay.mixins.json"};
 
     private static final String MIXIN = "Lorg/spongepowered/asm/mixin/Mixin;";
 
@@ -142,6 +142,17 @@ class MixinsAreListedTest {
             assertEquals(3, configuration.getAsJsonArray("mixins").size());
             assertFalse(configuration.has("client"), "no mixin of this configuration for the client only");
             assertEquals("io.lakio.wildcrest.companion.endfreeze.EndFreezeMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theRareStayMixinIsForBothSidesAndGoesThroughItsPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.rarestay.mixins.json")) {
+            assertTrue(bytes != null, "the rare stay's mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server removes the creatures, dedicated or in single player (ADR-015).
+            assertTrue(configuration.getAsJsonArray("mixins").toString().contains("\"CobblemonDespawnerMixin\""));
+            assertEquals("io.lakio.wildcrest.companion.rarestay.RareStayMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 
