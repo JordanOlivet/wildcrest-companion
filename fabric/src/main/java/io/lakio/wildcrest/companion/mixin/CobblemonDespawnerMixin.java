@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * A rare wild Pokémon stays ten minutes before Cobblemon's rule can remove it (ADR-015). Asked each tick for every
- * wild Pokémon, the rule is left to answer first: the labels are read only for one it is about to remove.
+ * wild Pokémon, the rule is left to answer first: its rarity is read only for one it is about to remove.
  * Applied only where it fits ({@code RareStayMixinPlugin}).
  */
 @Pseudo
@@ -25,7 +25,7 @@ abstract class CobblemonDespawnerMixin {
             return despawns;
         }
         Pokemon pokemon = creature.getPokemon();
-        if (!RareStay.stays(creature.getTicksLived(), pokemon.isWild(), label -> pokemon.hasLabels(label))) {
+        if (!RareStay.stays(creature.getTicksLived(), pokemon.isWild(), pokemon.getShiny(), label -> pokemon.hasLabels(label))) {
             return true;
         }
         RareStay.logKept();

@@ -26,6 +26,8 @@ public final class RareStayContract {
 
     public static final String IS_WILD = "isWild()Z";
 
+    public static final String GET_SHINY = "getShiny()Z";
+
     /** Whether the Pokémon has every label given, not one of them. */
     public static final String HAS_LABELS = "hasLabels([Ljava/lang/String;)Z";
 

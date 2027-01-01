@@ -10,11 +10,11 @@ The ages and distances of Cobblemon's config rule all wild Pokémon: raised, the
 
 ## Decision
 
-- One mixin, `CobblemonDespawnerMixin`, on the rule's answer: when Cobblemon is about to remove a wild Pokémon that has the label `legendary`, `mythical`, `ultra_beast` or `paradox`, and it is younger than 12,000 ticks, it stays. From then on, Cobblemon's rule is alone again.
-- The labels decide, not CobbleTracker's list of live spawns: a creature another mod summons stays too, and nothing depends on CobbleTracker's private state.
+- One mixin, `CobblemonDespawnerMixin`, on the rule's answer: when Cobblemon is about to remove a wild Pokémon that is shiny or has the label `legendary`, `mythical`, `ultra_beast` or `paradox`, and it is younger than 12,000 ticks, it stays. From then on, Cobblemon's rule is alone again.
+- The creature itself decides, not CobbleTracker's list of live spawns: a creature another mod summons stays too, and nothing depends on CobbleTracker's private state.
 - Nothing is written on the creature, so nothing has to be taken back.
 - It has its own configuration and plugin, `RareStayMixinPlugin`, which applies it only while Cobblemon's classes keep their shape (`RareStayShape`), as ADR-006 does.
-- No setting: the modpack is the only user, and ten minutes is the user's choice (2027-01-01).
+- No setting: the modpack is the only user, and ten minutes is the user's choice (2027-01-01), the shiny ones too (2027-01-02).
 
 ## Rejected
 
@@ -25,5 +25,4 @@ The ages and distances of Cobblemon's config rule all wild Pokémon: raised, the
 
 - Cobblemon does not save a creature's age: one whose chunk is unloaded, or the game restarted, has ten minutes again when it is loaded.
 - A creature left behind by players who go far stays in its chunk when it is saved before ten minutes, and waits there for the next visitor.
-- A shiny of a common species leaves as before.
-- Cobblemon asks the rule each tick for each wild Pokémon. The patch reads the labels only when the answer is to remove it; on any other answer it adds one test.
+- Cobblemon asks the rule each tick for each wild Pokémon. The patch reads the creature's rarity only when the answer is to remove it; on any other answer it adds one test.

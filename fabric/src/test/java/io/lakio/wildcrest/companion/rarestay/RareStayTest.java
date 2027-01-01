@@ -33,7 +33,14 @@ class RareStayTest {
         assertFalse(stays(3_601, false, "legendary"));
     }
 
+    @Test
+    void aShinyOneOfAnyKindStaysAsLong() {
+        assertTrue(RareStay.stays(11_999, true, true, label -> false));
+        assertFalse(RareStay.stays(12_000, true, true, label -> false));
+        assertFalse(RareStay.stays(3_601, false, true, label -> false));
+    }
+
     private static boolean stays(int ticksLived, boolean wild, String... labels) {
-        return RareStay.stays(ticksLived, wild, Set.of(labels)::contains);
+        return RareStay.stays(ticksLived, wild, false, Set.of(labels)::contains);
     }
 }

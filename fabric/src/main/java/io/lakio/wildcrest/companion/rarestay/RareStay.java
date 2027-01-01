@@ -21,9 +21,9 @@ public final class RareStay {
     private RareStay() {
     }
 
-    /** Whether a creature Cobblemon is about to remove stays: wild, rare, and younger than ten minutes. */
-    public static boolean stays(int ticksLived, boolean wild, Predicate<String> hasLabel) {
-        return ticksLived < STAY_TICKS && wild && LABELS.stream().anyMatch(hasLabel);
+    /** Whether a creature Cobblemon is about to remove stays: wild, shiny or of a rare kind, and younger than ten minutes. */
+    public static boolean stays(int ticksLived, boolean wild, boolean shiny, Predicate<String> hasLabel) {
+        return ticksLived < STAY_TICKS && wild && (shiny || LABELS.stream().anyMatch(hasLabel));
     }
 
     /** Says once that the patch did its work, so a log proves it ran. */
