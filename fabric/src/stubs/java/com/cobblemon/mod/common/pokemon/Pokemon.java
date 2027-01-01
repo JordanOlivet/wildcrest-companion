@@ -7,6 +7,10 @@ public class Pokemon {
         throw new UnsupportedOperationException("stub");
     }
 
+    public final boolean getShiny() {
+        throw new UnsupportedOperationException("stub");
+    }
+
     public final boolean hasLabels(String... labels) {
         throw new UnsupportedOperationException("stub");
     }

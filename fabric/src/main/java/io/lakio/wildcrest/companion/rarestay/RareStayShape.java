@@ -22,6 +22,7 @@ final class RareStayShape {
         require(entity, "a Pokémon's entity", RareStayContract.GET_POKEMON, misfits);
         require(entity, "a Pokémon's entity", RareStayContract.GET_TICKS_LIVED, misfits);
         require(pokemon, "a Pokémon", RareStayContract.IS_WILD, misfits);
+        require(pokemon, "a Pokémon", RareStayContract.GET_SHINY, misfits);
         require(pokemon, "a Pokémon", RareStayContract.HAS_LABELS, misfits);
         return misfits;
     }

@@ -16,7 +16,7 @@ class RareStayShapeTest {
         assertEquals(List.of(), RareStayShape.misfits(
                 type(Opcodes.ACC_PUBLIC, RareStayContract.SHOULD_DESPAWN),
                 type(Opcodes.ACC_PUBLIC, RareStayContract.GET_POKEMON, RareStayContract.GET_TICKS_LIVED),
-                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.HAS_LABELS)));
+                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.GET_SHINY, RareStayContract.HAS_LABELS)));
     }
 
     @Test
@@ -26,6 +26,7 @@ class RareStayShapeTest {
                 "no method " + RareStayContract.GET_POKEMON + " on a Pokémon's entity",
                 "no method " + RareStayContract.GET_TICKS_LIVED + " on a Pokémon's entity",
                 "no method " + RareStayContract.IS_WILD + " on a Pokémon",
+                "no method " + RareStayContract.GET_SHINY + " on a Pokémon",
                 "no method " + RareStayContract.HAS_LABELS + " on a Pokémon"),
                 RareStayShape.misfits(new ClassNode(), new ClassNode(), new ClassNode()));
     }
@@ -36,7 +37,7 @@ class RareStayShapeTest {
         assertEquals(List.of("no method " + RareStayContract.SHOULD_DESPAWN + " on the despawn rule"), RareStayShape.misfits(
                 type(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, RareStayContract.SHOULD_DESPAWN),
                 type(Opcodes.ACC_PUBLIC, RareStayContract.GET_POKEMON, RareStayContract.GET_TICKS_LIVED),
-                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.HAS_LABELS)));
+                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.GET_SHINY, RareStayContract.HAS_LABELS)));
     }
 
     @Test
@@ -45,7 +46,7 @@ class RareStayShapeTest {
         assertEquals(List.of("no method " + RareStayContract.SHOULD_DESPAWN + " on the despawn rule"), RareStayShape.misfits(
                 type(Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, RareStayContract.SHOULD_DESPAWN),
                 type(Opcodes.ACC_PUBLIC, RareStayContract.GET_POKEMON, RareStayContract.GET_TICKS_LIVED),
-                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.HAS_LABELS)));
+                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.GET_SHINY, RareStayContract.HAS_LABELS)));
     }
 
     @Test
@@ -53,7 +54,7 @@ class RareStayShapeTest {
         assertEquals(List.of("no method " + RareStayContract.GET_TICKS_LIVED + " on a Pokémon's entity"), RareStayShape.misfits(
                 type(Opcodes.ACC_PUBLIC, RareStayContract.SHOULD_DESPAWN),
                 merged(type(Opcodes.ACC_PUBLIC, RareStayContract.GET_POKEMON), type(Opcodes.ACC_PRIVATE, RareStayContract.GET_TICKS_LIVED)),
-                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.HAS_LABELS)));
+                type(Opcodes.ACC_PUBLIC, RareStayContract.IS_WILD, RareStayContract.GET_SHINY, RareStayContract.HAS_LABELS)));
     }
 
     private static ClassNode merged(ClassNode type, ClassNode other) {

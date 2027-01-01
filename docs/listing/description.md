@@ -97,8 +97,8 @@ With C2ME, exploring the outer End can freeze the server for good, with no crash
 
 Cobblemon removes a wild Pokémon within three minutes when no player is within 32 blocks, even a legendary just announced.
 
-- With this mod, a wild legendary, mythical, ultra beast or paradox Pokémon stays ten minutes before it can leave, wherever it comes from. The time starts again when its place is loaded again.
-- Every other Pokémon leaves as before, a shiny one included, and Cobblemon's settings are not changed.
+- With this mod, a wild Pokémon that is shiny, legendary, mythical, an ultra beast or a paradox stays ten minutes before it can leave, wherever it comes from. The time starts again when its place is loaded again.
+- Every other Pokémon leaves as before, and Cobblemon's settings are not changed.
 - It applies only while Cobblemon keeps the shape it was written against, and writes `patched Cobblemon <version>: ...` to the log at launch, or a warning that says what changed.
 
 ## For modpack authors
