@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "plugin": "io.lakio.wildcrest.companion.rarestay.RareStayMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "CobblemonDespawnerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

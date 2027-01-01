@@ -30,7 +30,7 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | CurseForge project | its id is the repository secret `CURSEFORGE_ID` (ADR-012) |
 | Class | Mods |
 | Categories | set by the user in the project's form |
-| Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated and for Charm's kiln, the side that generates the world for Witchery's trees and the End's freezes, the server (or the client in single player) for Cobblemon Quests and the riders' seats |
+| Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated and for Charm's kiln, the side that generates the world for Witchery's trees and the End's freezes, the server (or the client in single player) for Cobblemon Quests, the riders' seats and the rare Pokémon |
 | License | LGPL-3.0-only |
 | Source, issues | the repository; its issue tracker |
 | Dependencies | none required; CobbleTracker (CurseForge project `1628706`), Starter Kit, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts and Charm Forked as optional ones; Witchery's trees use Fabric API's biome module, which Witchery requires |

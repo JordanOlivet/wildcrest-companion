@@ -93,6 +93,14 @@ With C2ME, exploring the outer End can freeze the server for good, with no crash
 - Fast Noise before 1.0.13 freezes the End too: update it.
 - Without BetterEnd or Cobbleloots, its part does nothing.
 
+### Rare Pokémon that stay ten minutes
+
+Cobblemon removes a wild Pokémon within three minutes when no player is within 32 blocks, even a legendary just announced.
+
+- With this mod, a wild legendary, mythical, ultra beast or paradox Pokémon stays ten minutes before it can leave, wherever it comes from. The time starts again when its place is loaded again.
+- Every other Pokémon leaves as before, a shiny one included, and Cobblemon's settings are not changed.
+- It applies only while Cobblemon keeps the shape it was written against, and writes `patched Cobblemon <version>: ...` to the log at launch, or a warning that says what changed.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -151,7 +159,7 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Installing
 
-- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses and Charm's kiln, where the server runs for Cobblemon Quests and the riders' seats, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
+- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses and Charm's kiln, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
 - No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd and Cobbleloots are optional.
 - LGPL-3.0-only: use it in any modpack.
 
