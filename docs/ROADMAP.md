@@ -4,7 +4,7 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 ## v0.3.6
 
-- [~] R-13 A rare wild Pokémon stays ten minutes before Cobblemon can remove it (ADR-015; Wildcrest's R-11, E.4b); left: seen in the Wildcrest bench
+- [x] R-13 A rare wild Pokémon stays ten minutes before Cobblemon can remove it (ADR-015, `docs/journal/2027-01-02-rare-stay.md`; Wildcrest's R-11, E.4b); seen in the Wildcrest bench: five of them, one drawn by CobbleTracker, left after ten minutes, the common ones before
 
 ## Not scheduled
 
