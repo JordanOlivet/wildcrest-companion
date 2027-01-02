@@ -119,7 +119,7 @@ In Witchery 0.3.7 for Fabric, several things do not do what the mod means them t
 - A worn poppet wears down in its slot, as a held one does, instead of vanishing at its first use: the armor protection poppet saves four items, the hunger protection poppet saves from starving four times. The curse that corrupts poppets no longer takes a worn one away.
 - A vampire of level 2 reaches level 3 by Witchery's own conditions: two torn pages read, and five villagers drunk to half.
 - With Witchery alone, an armor poppet held in the hand crashed the server on its fourth save. It now breaks as an item does.
-- With Witchery alone, a cursed armor poppet crashed the server when it broke an item of its owner. The item now simply breaks.
+- With Witchery alone, a cursed armor poppet crashed the server when it broke an item of its owner, and could break the very item it was saving. It now damages another item only, which simply breaks.
 - Each part applies only where Witchery keeps the shape it was written against, and writes `patched Witchery <version>: ...` to the log, or a warning that says what changed.
 - Without Witchery, that part does nothing.
 
