@@ -1,0 +1,20 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.lakio.wildcrest.companion.mixin",
+    "plugin": "io.lakio.wildcrest.companion.witcheryfaults.WitcheryFaultsMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "WitcheryArmorPoppetMixin",
+        "WitcheryBroomRiderMixin",
+        "WitcheryMandrakeMixin",
+        "WitcheryVampireLevelsMixin",
+        "WitcheryWornPoppetMixin"
+    ],
+    "client": [
+        "WitcheryBroomHintMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
