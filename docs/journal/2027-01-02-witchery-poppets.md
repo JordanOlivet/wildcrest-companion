@@ -23,7 +23,7 @@ The Wildcrest bench, Witchery 0.3.7, the same commands with the jar of R-15 (bef
 
 The last line comes from the review. With the worn poppets left in their slot and nothing more, that blow stopped the server with a StackOverflowError, seen in the bench: the vampiric poppet hurts its own wearer, and was found again for each of those blows. Its guard was added then, and every line above run again.
 
-The lines of the cursed armor poppet were run once more after the user's choice that the curse spares the item being saved (2027-01-02). The three lines of the command ran on the final jar. The husk's ran on the build just before it, which differs by the name in the message alone: on the final jar the husk killed the player before the reading, with no error in the log. Without it, the curse broke that very item, or spent the whole poppet on it.
+The lines of the cursed armor poppet were run once more after the user's choice that the curse spares the item being saved (2027-01-02). The three lines of the command ran on the final jar. The husk's ran on the build just before it, which differs by the name in the message alone: on the final jar the husk killed the player before the reading, with no error in the log. It ran again on 0.3.8's jar, the player given 100 health: three husks, no error, the chestplate saved each time, the poppet at 1 point used. Without it, the curse broke that very item, or spent the whole poppet on it.
 
 Wildcrest ships Neruina, which catches the error of a monster's turn: there, the server goes on. The game itself catches a command's. Without Neruina, nothing does.
 
