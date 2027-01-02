@@ -25,3 +25,4 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [015](015-rare-pokemon-stay-ten-minutes.md) | A wild Pokémon that is shiny, legendary, mythical, an ultra beast or a paradox stays ten minutes before Cobblemon can remove it: a patch that applies where it fits | 2027-01-01 | active |
 | [016](016-legendary-monuments-texts.md) | Legendary Monuments' English texts get a translation key made of the text, so the pack translates them; patches that apply where they fit | 2027-01-02 | active |
 | [017](017-witcherys-faults-repaired.md) | Four faults of Witchery 0.3.7 for Fabric repaired: the mandrake's hour, crouching on the broom, the armor poppet's four saves, the vampire's level 3; patches that apply where they fit | 2027-01-02 | active |
+| [018](018-reload-finds-worldweavers-biomes.md) | `/reload` finds WorldWeaver's biomes again, so a datapack changes without a restart: a patch that applies where it fits | 2027-01-02 | active |

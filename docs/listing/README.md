@@ -30,8 +30,8 @@ The versions are published by the release workflow (ADR-005). The page's texts b
 | CurseForge project | its id is the repository secret `CURSEFORGE_ID` (ADR-012) |
 | Class | Mods |
 | Categories | set by the user in the project's form |
-| Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated, for Charm's kiln, for Legendary Monuments' texts and for Witchery's faults, the side that generates the world for Witchery's trees and the End's freezes, the server (or the client in single player) for Cobblemon Quests, the riders' seats and the rare Pokémon |
+| Environment | client and server: the client for the language mix, the kit chooser and the mount models, the server (or the client in single player) for the announcements, both for the item bonuses under Mekanism Fabricated, for Charm's kiln, for Legendary Monuments' texts and for Witchery's faults, the side that generates the world for Witchery's trees and the End's freezes, the server (or the client in single player) for Cobblemon Quests, the riders' seats, the rare Pokémon and `/reload` |
 | License | LGPL-3.0-only |
 | Source, issues | the repository; its issue tracker |
-| Dependencies | none required; CobbleTracker (CurseForge project `1628706`), Starter Kit, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm Forked, Legendary Monuments and Witchery as optional ones; Witchery's trees use Fabric API's biome module, which Witchery requires |
+| Dependencies | none required; CobbleTracker (CurseForge project `1628706`), Starter Kit, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm Forked, WorldWeaver, Legendary Monuments and Witchery as optional ones; Witchery's trees use Fabric API's biome module, which Witchery requires |
 | Icon | the Wildcrest pack's icon for now (the user, 2026-12-12); the mod has none of its own |

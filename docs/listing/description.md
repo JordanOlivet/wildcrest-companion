@@ -122,6 +122,13 @@ In Witchery 0.3.7 for Fabric, four things do not do what the mod means them to d
 - Each part applies only where Witchery keeps the shape it was written against, and writes `patched Witchery <version>: ...` to the log, or a warning that says what changed.
 - Without Witchery, that part does nothing.
 
+### `/reload` with BetterEnd
+
+WorldWeaver 21.0.13, the library BetterEnd needs, makes every `/reload` fail: the game keeps its former datapacks until the world is opened again or the server restarted.
+
+- With this mod, `/reload` goes through, and a changed recipe, loot table, tag or function applies at once. World generation still needs the world opened again, as the game itself asks.
+- It applies only where WorldWeaver keeps the shape it was written against, and writes `patched WorldWeaver <version>: ...` to the log, or a warning that says what changed.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -176,14 +183,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2, Charm Forked 7.0.42 (with Aether 1.5.11), BetterEnd 21.0.11, Legendary Monuments 8.2 and Cobbleloots 2.5.0-alpha.2 (with C2ME 0.3.0-alpha.0.362 and Lithium 0.15.3), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2, Charm Forked 7.0.42 (with Aether 1.5.11), BetterEnd 21.0.11 (with WorldWeaver 21.0.13), Legendary Monuments 8.2 and Cobbleloots 2.5.0-alpha.2 (with C2ME 0.3.0-alpha.0.362 and Lithium 0.15.3), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
 - Not run: a dedicated server; Legendary Monuments' texts for a player without this mod; a CobbleTracker before or after 1.2.1; two riders on one mount; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
-- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, Charm's kiln, Legendary Monuments' texts and Witchery's faults, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
-- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd, Cobbleloots and Legendary Monuments are optional.
+- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, Charm's kiln, Legendary Monuments' texts and Witchery's faults, where the server runs for Cobblemon Quests, the riders' seats, the rare Pokémon and `/reload`, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
+- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd, Cobbleloots, WorldWeaver and Legendary Monuments are optional.
 - LGPL-3.0-only: use it in any modpack.
 
 ## Feedback
