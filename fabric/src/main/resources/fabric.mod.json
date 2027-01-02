@@ -26,7 +26,8 @@
         "${mod_id}.mountseats.mixins.json",
         "${mod_id}.charmkiln.mixins.json",
         "${mod_id}.endfreeze.mixins.json",
-        "${mod_id}.rarestay.mixins.json"
+        "${mod_id}.rarestay.mixins.json",
+        "${mod_id}.legendarytexts.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
@@ -46,7 +47,8 @@
                 "mr_cobblemon_journeymounts(optional){curseforge:cobblemon-journey-mounts}",
                 "charm(optional){curseforge:charm-forked}",
                 "betterend(optional)",
-                "cobbleloots(optional)"
+                "cobbleloots(optional)",
+                "legendarymonuments(optional){curseforge:legendary-monuments-cobblemon}"
             ]
         }
     }

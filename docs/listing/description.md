@@ -101,6 +101,14 @@ Cobblemon removes a wild Pokémon within three minutes when no player is within 
 - Every other Pokémon leaves as before, and Cobblemon's settings are not changed.
 - It applies only while Cobblemon keeps the shape it was written against, and writes `patched Cobblemon <version>: ...` to the log at launch, or a warning that says what changed.
 
+### Legendary Monuments in each player's language
+
+Legendary Monuments shows part of its texts in English whatever the game's language: messages, dialogues, the Arc Phone's screens, advancements. With this mod, each of them can come from a translation the modpack ships, so each player reads them in their own language.
+
+- A text without a translation stays in English, as Legendary Monuments shows it.
+- Its settings screen, its commands, the messages of a block protected by a Sanctuary and the name of the teleport platforms' connector stay in English.
+- It applies only where Legendary Monuments keeps the shape it was written against, and writes `patched Legendary Monuments <version>: ...` to the log at launch, or a warning that says what changed.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -136,6 +144,8 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 **The kit chooser.** Fill these keys in your pack's language files: `wildcrest_companion.starter_kit.<kit>.name` and `.description`, `<kit>` being the kit's file name in lower case, any character other than a letter, a digit, `_`, `.` or `-` made an underscore; `wildcrest_companion.starter_kit.choose`, whose `%s` is the player's name; and `wildcrest_companion.starter_kit.button`. A text may start with a formatting code such as `§f` to choose its colour.
 
+**Legendary Monuments.** The key of a text is `wildcrest_companion.legendarymonuments.` followed by the English text, each number and the player's name made `%s`: `3/16 soul jars offered` has the key `wildcrest_companion.legendarymonuments.%s/%s soul jars offered`. What follows a label has its own key: `Explosions: %s` and `Blocked`. An advancement's text keeps its numbers.
+
 ## Safe by design
 
 - A resource pack's file that cannot be used never stops the game, and is never silent: the log says what is ignored and why, with the pack's name.
@@ -153,14 +163,14 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Compatibility
 
-- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2, Charm Forked 7.0.42 (with Aether 1.5.11), BetterEnd 21.0.11 and Cobbleloots 2.5.0-alpha.2 (with C2ME 0.3.0-alpha.0.362 and Lithium 0.15.3), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
+- Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2, Charm Forked 7.0.42 (with Aether 1.5.11), BetterEnd 21.0.11, Legendary Monuments 8.2 and Cobbleloots 2.5.0-alpha.2 (with C2ME 0.3.0-alpha.0.362 and Lithium 0.15.3), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
 - Not run: a dedicated server; a CobbleTracker before or after 1.2.1; two riders on one mount; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
-- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses and Charm's kiln, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
-- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd and Cobbleloots are optional.
+- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, Charm's kiln and Legendary Monuments' texts, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
+- No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd, Cobbleloots and Legendary Monuments are optional.
 - LGPL-3.0-only: use it in any modpack.
 
 ## Feedback
