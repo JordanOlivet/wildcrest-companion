@@ -43,7 +43,7 @@ public final class WitcheryFaultsContract {
 
     public static final String ACCESSORIES = "dev.sterner.witchery.handler.AccessoryHandler";
 
-    /** Finds a worn poppet, takes it off the player and gives a copy, which the caller wears down. */
+    /** Finds a worn poppet, takes it off the player and gives a copy, which the caller wears down or only looks at. */
     public static final String CHECK_POPPET = "checkPoppet(Lnet/minecraft/class_1309;Lnet/minecraft/class_1792;)Lkotlin/Pair;";
 
     /** {@code ItemStack.copy}. */
@@ -52,7 +52,18 @@ public final class WitcheryFaultsContract {
     /** {@code ItemStack.shrink}. */
     public static final String SHRINK = "Lnet/minecraft/class_1799;method_7934(I)V";
 
-    public static final String ARMOR_POPPET = "armor_protection_poppet";
+    public static final String ARMOR_POPPET = "dev.sterner.witchery.poppet.ArmorProtectionPoppet";
+
+    /** What a cursed armor poppet does on a save: it damages one of its owner's items, drawn among those equipped. */
+    public static final String CORRUPTED_SAVE = "onCorruptedActivate(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;)Z";
+
+    /** {@code ItemStack.hurtAndBreak} for an equipped item: the game stops when it breaks in no slot. */
+    public static final String HURT_EQUIPPED = "Lnet/minecraft/class_1799;method_7970(ILnet/minecraft/class_1309;Lnet/minecraft/class_1304;)V";
+
+    public static final String VAMPIRIC_POPPET = "dev.sterner.witchery.poppet.VampiricPoppet";
+
+    /** Hurts who the poppet is bound to, then wears the poppet down: it is found again for that second blow. */
+    public static final String SHARE_DAMAGE = "handleDamage(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;F)F";
 
     public static final String VAMPIRE_LEVELS = "dev.sterner.witchery.handler.vampire.VampireLeveling";
 

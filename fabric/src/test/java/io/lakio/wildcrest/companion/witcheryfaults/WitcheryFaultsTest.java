@@ -1,13 +1,14 @@
 package io.lakio.wildcrest.companion.witcheryfaults;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/** The hour a mandrake reads, and what each vampire level asks for. */
+/** The hour a mandrake reads, what each vampire level asks for, and the slot of an item. */
 class WitcheryFaultsTest {
 
     @Test
@@ -44,5 +45,17 @@ class WitcheryFaultsTest {
         assertSame(shipped, WitcheryFaults.completed(shipped, () -> {
             throw new AssertionError("nothing to make");
         }));
+    }
+
+    /** Two swords of the same kind, one in each hand, are equal: the one that breaks is the one damaged. */
+    @Test
+    void theSlotIsThatOfTheVeryItem() {
+        String main = new String("sword");
+        String off = new String("sword");
+        Map<Integer, String> held = Map.of(0, main, 1, off);
+        Integer[] slots = {0, 1, 2};
+        assertEquals(1, WitcheryFaults.slotOf(off, slots, held::get));
+        assertEquals(0, WitcheryFaults.slotOf(main, slots, held::get));
+        assertNull(WitcheryFaults.slotOf("helmet", slots, held::get));
     }
 }

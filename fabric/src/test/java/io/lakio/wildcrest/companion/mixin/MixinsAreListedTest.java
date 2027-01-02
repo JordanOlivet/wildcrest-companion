@@ -177,7 +177,7 @@ class MixinsAreListedTest {
             assertTrue(bytes != null, "the Witchery faults' mixin configuration among the resources");
             JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
             // The server grows the mandrakes, seats the riders, wears down the items and counts the villagers; the line on the screen is the client's (ADR-017).
-            assertEquals(5, configuration.getAsJsonArray("mixins").size());
+            assertEquals(7, configuration.getAsJsonArray("mixins").size());
             assertEquals(JsonParser.parseString("[WitcheryBroomHintMixin]"), configuration.get("client"));
             assertEquals("io.lakio.wildcrest.companion.witcheryfaults.WitcheryFaultsMixinPlugin", configuration.get("plugin").getAsString());
         }

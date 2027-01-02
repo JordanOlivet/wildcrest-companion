@@ -69,14 +69,15 @@ class WitcheryFaultsShapeTest {
         assertEquals(1, WitcheryFaultsShape.misfits(WitcheryFaultsShape.RIDER_MIXIN, classes::get).size());
     }
 
-    /** Worn down in its slot with nothing to stop it, the poppet's last save would call itself without end. */
+    /** Left in its slot with nothing to stop it, a poppet would call itself without end: the armor one's last save, the vampiric one's blow. */
     @Test
-    void thePoppetsTwoPatchesApplyTogetherOrNotAtAll() throws Exception {
-        for (String changed : List.of(WitcheryFaultsContract.POPPETS, WitcheryFaultsContract.ACCESSORIES)) {
+    void thePoppetsThreePatchesApplyTogetherOrNotAtAll() throws Exception {
+        for (String changed : List.of(WitcheryFaultsContract.POPPETS, WitcheryFaultsContract.ACCESSORIES, WitcheryFaultsContract.VAMPIRIC_POPPET)) {
             Map<String, ClassNode> classes = witchery();
             classes.put(changed, type(changed));
             assertFalse(WitcheryFaultsShape.misfits(WitcheryFaultsShape.SAVE_MIXIN, classes::get).isEmpty(), changed);
             assertFalse(WitcheryFaultsShape.misfits(WitcheryFaultsShape.WORN_MIXIN, classes::get).isEmpty(), changed);
+            assertFalse(WitcheryFaultsShape.misfits(WitcheryFaultsShape.VAMPIRIC_MIXIN, classes::get).isEmpty(), changed);
         }
     }
 
@@ -107,7 +108,8 @@ class WitcheryFaultsShapeTest {
     void anotherCountOfTheCallsChangedDoesNotFit() throws Exception {
         for (String calls : List.of("", "twice")) {
             Map<String, ClassNode> classes = witchery();
-            for (String changed : List.of(WitcheryFaultsContract.ACCESSORIES, WitcheryFaultsContract.VAMPIRE_LEVELS)) {
+            for (String changed : List.of(WitcheryFaultsContract.ACCESSORIES, WitcheryFaultsContract.ARMOR_POPPET,
+                    WitcheryFaultsContract.VAMPIRE_LEVELS)) {
                 var instructions = classes.get(changed).methods.get(0).instructions;
                 List<AbstractInsnNode> shipped = List.of(instructions.toArray());
                 if (calls.isEmpty()) {
@@ -117,6 +119,7 @@ class WitcheryFaultsShapeTest {
                 }
             }
             assertEquals(2, WitcheryFaultsShape.misfits(WitcheryFaultsShape.WORN_MIXIN, classes::get).size(), calls);
+            assertEquals(1, WitcheryFaultsShape.misfits(WitcheryFaultsShape.CURSE_MIXIN, classes::get).size(), calls);
             assertEquals(1, WitcheryFaultsShape.misfits(WitcheryFaultsShape.LEVELS_MIXIN, classes::get).size(), calls);
         }
     }
@@ -132,7 +135,7 @@ class WitcheryFaultsShapeTest {
                 }
             }
         }
-        assertEquals(6, mixins.size());
+        assertEquals(8, mixins.size());
         return mixins;
     }
 
@@ -147,6 +150,8 @@ class WitcheryFaultsShapeTest {
                 type(WitcheryFaultsContract.POPPETS, method(0, WitcheryFaultsContract.WEAR_POPPET)),
                 type(WitcheryFaultsContract.ACCESSORIES, method(0, WitcheryFaultsContract.CHECK_POPPET,
                         WitcheryFaultsContract.COPY, WitcheryFaultsContract.SHRINK)),
+                type(WitcheryFaultsContract.VAMPIRIC_POPPET, method(0, WitcheryFaultsContract.SHARE_DAMAGE)),
+                type(WitcheryFaultsContract.ARMOR_POPPET, method(0, WitcheryFaultsContract.CORRUPTED_SAVE, WitcheryFaultsContract.HURT_EQUIPPED)),
                 type(WitcheryFaultsContract.VAMPIRE_LEVELS, method(Opcodes.ACC_STATIC, WitcheryFaultsContract.STATIC_INITIALIZER,
                         WitcheryFaultsContract.MAP_OF)),
                 type(WitcheryFaultsContract.REQUIREMENT, method(0, WitcheryFaultsContract.NEW_REQUIREMENT)))) {
