@@ -186,7 +186,7 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 - Run with CobbleTracker 1.2.1, Starter Kit 8.0, Cobblemon 1.8.4, Language Reload 1.7.6, Mekanism Fabricated 10.7.19, TieredZ 1.3.7, Thermoo 4.8.0 (with Frostiful 2.3.1 and Scorchful 0.15.10), Eternal Starlight 0.7.0, Witchery 0.3.7, Cobblemon Quests 1.2.0, Cobblemon Journey Mounts 1.7.2, Charm Forked 7.0.42 (with Aether 1.5.11), BetterEnd 21.0.11 (with WorldWeaver 21.0.13), Legendary Monuments 8.2 and Cobbleloots 2.5.0-alpha.2 (with C2ME 0.3.0-alpha.0.362 and Lithium 0.15.3), on Fabric Loader 0.20.1, in single player, in Wildcrest (over 500 mods). It needs Fabric Loader 0.16.9 or later.
 - **CobbleTracker 1.2.1 only.** The mod declares that it breaks with any later version: the game then stops at launch with a message that names both mods, until Wildcrest Companion is updated. This holds for every pack that has both mods, whether its templates hold tokens or not. A patch that no longer fits would show raw tokens to every player, so the game stops at launch instead.
-- Not run: a dedicated server; Legendary Monuments' texts for a player without this mod; a CobbleTracker before or after 1.2.1; two riders on one mount; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
+- Not run: a dedicated server; Legendary Monuments' texts and Witchery's broom for a player without this mod; a CobbleTracker before or after 1.2.1; two riders on one mount; titles, subtitles and action bars (only chat lines were seen); a choice pack enabled by hand in the resource pack screen (the runs listed the packs in `options.txt`).
 
 ## Installing
 
