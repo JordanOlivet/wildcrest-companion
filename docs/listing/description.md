@@ -109,6 +109,19 @@ Legendary Monuments shows part of its texts in English whatever the game's langu
 - Its settings screen, its commands, the messages of a block protected by a Sanctuary and the name of the teleport platforms' connector stay in English.
 - It applies only where Legendary Monuments keeps the shape it was written against, and writes `patched Legendary Monuments <version>: ...` to the log at launch, or a warning that says what changed.
 
+### Witchery's broom, mandrakes, armor poppet and vampires
+
+In Witchery 0.3.7 for Fabric, four things do not do what the mod means them to do.
+
+- A mandrake wakes on any day, not on the world's first day only.
+- Crouching in flight brings the broom down and its rider stays on it until it lands. Witchery's own key gets off at any time, and the line shown when you mount names it: X unless you changed it. The game gives X to another action too, loading a saved hotbar: if X does nothing, change one of the two in the controls.
+- On a server, a player without this mod still reads that the crouch key gets off: that now works on the ground only.
+- The armor protection poppet saves four items, worn or held, instead of one when worn.
+- A vampire of level 2 reaches level 3 by Witchery's own conditions: two torn pages read, and five villagers drunk to half.
+- With Witchery alone, an armor poppet held in the hand crashed the server on its fourth save. It now breaks as an item does.
+- Each part applies only where Witchery keeps the shape it was written against, and writes `patched Witchery <version>: ...` to the log, or a warning that says what changed.
+- Without Witchery, that part does nothing.
+
 ## For modpack authors
 
 **The families.** One resource pack that is always enabled ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
@@ -169,7 +182,7 @@ Several packs add up. When two name the same family, the higher one in the list 
 
 ## Installing
 
-- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, Charm's kiln and Legendary Monuments' texts, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
+- On the client for the language mix, the kit chooser and the mount models, where the server runs for the announcements, on both for the item bonuses, Charm's kiln, Legendary Monuments' texts and Witchery's faults, where the server runs for Cobblemon Quests, the riders' seats and the rare Pokémon, and where the world is generated for Witchery's trees and the End's freezes (the server, or the client in single player).
 - No required dependency. Witchery's trees use Fabric API's biome module, which Witchery itself requires. CobbleTracker, Starter Kit, Mekanism Fabricated, TieredZ, Thermoo, Eternal Starlight, Witchery, Cobblemon, Cobblemon Quests, Cobblemon Journey Mounts, Charm, BetterEnd, Cobbleloots and Legendary Monuments are optional.
 - LGPL-3.0-only: use it in any modpack.
 

@@ -37,7 +37,7 @@ class MixinsAreListedTest {
             "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
             "/wildcrest_companion.mountseats.mixins.json", "/wildcrest_companion.charmkiln.mixins.json",
             "/wildcrest_companion.endfreeze.mixins.json", "/wildcrest_companion.rarestay.mixins.json",
-            "/wildcrest_companion.legendarytexts.mixins.json"};
+            "/wildcrest_companion.legendarytexts.mixins.json", "/wildcrest_companion.witcheryfaults.mixins.json"};
 
     private static final String MIXIN = "Lorg/spongepowered/asm/mixin/Mixin;";
 
@@ -167,6 +167,18 @@ class MixinsAreListedTest {
                     configuration.get("mixins"));
             assertEquals(JsonParser.parseString("[LegendaryClientLiteralsMixin, LegendaryDrawnTextsMixin, LegendaryUpgradesMixin]"), configuration.get("client"));
             assertEquals("io.lakio.wildcrest.companion.legendarytexts.LegendaryTextsMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theWitcheryFaultsHintIsForTheClientOnlyAndTheRestForBothSides() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.witcheryfaults.mixins.json")) {
+            assertTrue(bytes != null, "the Witchery faults' mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server grows the mandrakes, seats the riders, wears down the items and counts the villagers; the line on the screen is the client's (ADR-017).
+            assertEquals(5, configuration.getAsJsonArray("mixins").size());
+            assertEquals(JsonParser.parseString("[WitcheryBroomHintMixin]"), configuration.get("client"));
+            assertEquals("io.lakio.wildcrest.companion.witcheryfaults.WitcheryFaultsMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 

@@ -2,6 +2,10 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
+## In progress
+
+- [~] R-15 Four faults of Witchery 0.3.7 for Fabric: the mandrake that wakes on the first day only, the rider thrown off the broom by crouching, the armor poppet used up by one save, the vampire stuck at level 2 (ADR-017, `docs/journal/2027-01-02-witchery-faults.md`; Wildcrest's R-45)
+
 ## Not scheduled
 
 ## Dropped
