@@ -55,7 +55,7 @@ public record TextTemplate(String template, List<Object> values, String english)
         int at = 0;
         while (at < text.length()) {
             int next = at + 1;
-            if (playerName != null && !playerName.isEmpty() && text.startsWith(playerName, at)) {
+            if (playerName != null && isNameAt(text, playerName, at)) {
                 next = at + playerName.length();
                 template.append("%s");
                 values.add(playerName);
@@ -74,6 +74,14 @@ public record TextTemplate(String template, List<Object> values, String english)
             }
             at = next;
         }
+    }
+
+    /** Not inside a word: for a player named {@code Mus}, {@code Mustard} stays whole. */
+    private static boolean isNameAt(String text, String playerName, int at) {
+        int end = at + playerName.length();
+        return !playerName.isEmpty() && text.startsWith(playerName, at)
+                && (at == 0 || !Character.isLetterOrDigit(text.codePointBefore(at)))
+                && (end == text.length() || !Character.isLetterOrDigit(text.codePointAt(end)));
     }
 
     private static boolean isDigit(char character) {

@@ -1,6 +1,7 @@
 package io.lakio.wildcrest.companion.legendarytexts;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
@@ -16,15 +17,18 @@ public final class LegendaryTexts {
     /** The message whose first value is the name of a defeated Pokémon, of any species. */
     private static final String URN_UPDATE = "item.legendarymonuments.urn.update";
 
-    /** The mod knows its connector by this name, read in the server's language: translated, no platform links in single player. */
-    private static final String CONNECTOR = "Teleport Platform Connector";
+    /**
+     * The names the mod reads back in the server's language, to know its platforms' connector and the armor stands of its
+     * pedestals: translated, they would be lost in single player.
+     */
+    private static final Pattern READ_BACK = Pattern.compile("Teleport Platform Connector|[a-z]+summon(_shiny)?");
 
     private LegendaryTexts() {
     }
 
     /** In the place of {@code Component.literal}. */
     public static MutableComponent literal(String english) {
-        return english.equals(CONNECTOR) ? Component.literal(english) : text(english, null);
+        return READ_BACK.matcher(english).matches() ? Component.literal(english) : text(english, null);
     }
 
     public static MutableComponent text(String english, @Nullable String playerName) {

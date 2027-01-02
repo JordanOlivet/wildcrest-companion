@@ -32,10 +32,12 @@ class LegendaryTextsTest {
         assertEquals("wildcrest_companion.legendarymonuments.Blocked", translatable((Component) text.getArgs()[0]).getKey());
     }
 
-    /** The mod reads the connector's name back in the server's language to know it. */
+    /** The mod reads the names of its connector and of its pedestals' armor stands back in the server's language, to know them. */
     @Test
-    void theConnectorKeepsItsEnglishName() {
-        assertInstanceOf(PlainTextContents.class, LegendaryTexts.literal("Teleport Platform Connector").getContents());
+    void aNameTheModReadsBackStaysAsItIs() {
+        for (String name : new String[] {"Teleport Platform Connector", "zekromsummon", "zekromsummon_shiny"}) {
+            assertInstanceOf(PlainTextContents.class, LegendaryTexts.literal(name).getContents(), name);
+        }
     }
 
     @Test

@@ -35,7 +35,7 @@ public final class LegendaryTextsMixinPlugin extends OptionalPatchPlugin {
         if (!FabricLoader.getInstance().isModLoaded(LegendaryTextsContract.MOD_ID)) {
             return false;
         }
-        List<String> calls = CALLS.get(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1));
+        List<String> calls = CALLS.get(simpleName(mixinClassName));
         boolean dialogue = targetClassName.equals(LegendaryTextsContract.DIALOGUE_TEXT);
         if (calls == null && !dialogue) {
             return true;
@@ -46,18 +46,24 @@ public final class LegendaryTextsMixinPlugin extends OptionalPatchPlugin {
                     : LegendaryTextsShape.callsOneOf(target, calls)) {
                 return true;
             }
-            LOG.warn("Legendary Monuments {}: {} changed, its texts stay in English", version(LegendaryTextsContract.MOD_ID), targetClassName);
+            LOG.warn("Legendary Monuments {}, Cobblemon {}: {} changed, its texts stay in English",
+                    version(LegendaryTextsContract.MOD_ID), version("cobblemon"), targetClassName);
         } catch (ClassNotFoundException | IOException | RuntimeException unreadable) {
-            LOG.warn("Legendary Monuments {}: cannot read {}, its texts stay in English",
-                    version(LegendaryTextsContract.MOD_ID), targetClassName, unreadable);
+            LOG.warn("Legendary Monuments {}, Cobblemon {}: cannot read {}, its texts stay in English",
+                    version(LegendaryTextsContract.MOD_ID), version("cobblemon"), targetClassName, unreadable);
         }
         return false;
     }
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
-        if (patched.compareAndSet(false, true)) {
+        // The two other mixins are on the game and on Cobblemon: they prove nothing about the mod's classes.
+        if (CALLS.containsKey(simpleName(mixinClassName)) && patched.compareAndSet(false, true)) {
             LOG.info("patched Legendary Monuments {}: its English texts can be translated", version(LegendaryTextsContract.MOD_ID));
         }
+    }
+
+    private static String simpleName(String className) {
+        return className.substring(className.lastIndexOf('.') + 1);
     }
 }

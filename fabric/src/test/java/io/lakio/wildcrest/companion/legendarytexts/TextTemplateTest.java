@@ -24,6 +24,13 @@ class TextTemplateTest {
     }
 
     @Test
+    void thePlayersNameInsideAWordIsNotAValue() {
+        check("My name is Mustard!", "Mus", "My name is Mustard!");
+        check("Hello there, Mus! My name is Mustard!", "Mus", "Hello there, %s! My name is Mustard!", "Mus");
+        check("Pokémon", "mon", "Pokémon");
+    }
+
+    @Test
     void aFormattingCodeIsNotANumber() {
         check("§8§o1h 20m 3s", "Lakio", "§8§o%sh %sm %ss", "1", "20", "3");
         check("the end §", null, "the end §");

@@ -18,7 +18,7 @@ Legendary Monuments 8.2 writes part of its texts in English in its code and its 
 
 - The settings screen and the commands, for a server's owner.
 - The two messages of a block protected by a Sanctuary: the mod writes them in its own mixins, which no mixin can reach.
-- The name of the teleport platforms' connector: the mod reads it back in the server's language to know the item, so a translated one would link no platform in single player.
+- The names the mod reads back in the server's language: its teleport platforms' connector, and the armor stands its double pedestals summon from (`zekromsummon`). Translated, no platform would link and no Pokémon would come in single player.
 
 ## Rejected
 
@@ -29,4 +29,5 @@ Legendary Monuments 8.2 writes part of its texts in English in its code and its 
 ## Consequences
 
 - The French is in the pack's `Wildcrest-FR.zip`, its keys being English sentences. An update of Legendary Monuments that rewords a sentence shows it in English until the pack's key follows.
-- An item that is already in the world keeps the name it was given, its key included: without this mod, it shows its English fallback.
+- Hoopa's and Calyrex's names are saved with their key: without this mod, they show their English fallback.
+- A player whose name is a whole word of a trainer's line (`All`) reads that line in English.
