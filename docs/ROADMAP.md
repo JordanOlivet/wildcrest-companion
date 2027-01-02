@@ -2,17 +2,17 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
-## v0.3.8
-
-- [x] R-15 Four faults of Witchery 0.3.7 for Fabric: the mandrake that wakes on the first day only, the rider thrown off the broom by crouching, the armor poppet used up by one save, the vampire stuck at level 2 (ADR-017, `docs/journal/2027-01-02-witchery-faults.md`; Wildcrest's R-45); seen in the Wildcrest bench: mandrakes awake on day 6, the broom brought down by crouching, four saves of a worn armor poppet, level 3 at the fifth villager
-- [x] R-16 `/reload` works again with WorldWeaver 21.0.13, Better End's library: a server owner changes a datapack without a restart (ADR-018, `docs/journal/2027-01-02-datapack-reload.md`; Wildcrest's R-46); seen in the Wildcrest bench: six reloads out of six, a tag, a loot table, a recipe and a function changed
-- [x] R-17 Two more faults of Witchery 0.3.7 for Fabric: a worn poppet, the hunger one first, vanishes at its first use, and a cursed armor poppet can stop the server (ADR-017, `docs/journal/2027-01-02-witchery-poppets.md`); seen in the Wildcrest bench: four saves of a worn hunger poppet, a cursed armor poppet through a husk's blow and thirteen commands without an error
-
 ## Not scheduled
 
 ## Dropped
 
 ## Released
+
+### v0.3.8 (2027-01-02, tag `v0.3.8`)
+
+- [x] R-15 Four faults of Witchery 0.3.7 for Fabric: the mandrake that wakes on the first day only, the rider thrown off the broom by crouching, the armor poppet used up by one save, the vampire stuck at level 2 (ADR-017, `docs/journal/2027-01-02-witchery-faults.md`; Wildcrest's R-45); seen in the Wildcrest bench: mandrakes awake on day 6, the broom brought down by crouching, four saves of a worn armor poppet, level 3 at the fifth villager
+- [x] R-16 `/reload` works again with WorldWeaver 21.0.13, Better End's library: a server owner changes a datapack without a restart (ADR-018, `docs/journal/2027-01-02-datapack-reload.md`; Wildcrest's R-46); seen in the Wildcrest bench: six reloads out of six, a tag, a loot table, a recipe and a function changed
+- [x] R-17 Two more faults of Witchery 0.3.7 for Fabric: a worn poppet, the hunger one first, vanishes at its first use, and a cursed armor poppet can stop the server (ADR-017, `docs/journal/2027-01-02-witchery-poppets.md`); seen in the Wildcrest bench: four saves of a worn hunger poppet, a cursed armor poppet through a husk's blow and thirteen commands without an error
 
 ### v0.3.7 (2027-01-02, tag `v0.3.7`)
 
