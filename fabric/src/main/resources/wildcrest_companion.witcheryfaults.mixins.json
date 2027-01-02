@@ -7,8 +7,10 @@
     "mixins": [
         "WitcheryArmorPoppetMixin",
         "WitcheryBroomRiderMixin",
+        "WitcheryCursedArmorPoppetMixin",
         "WitcheryMandrakeMixin",
         "WitcheryVampireLevelsMixin",
+        "WitcheryVampiricPoppetMixin",
         "WitcheryWornPoppetMixin"
     ],
     "client": [

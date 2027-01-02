@@ -23,6 +23,10 @@ final class WitcheryFaultsShape {
 
     static final String WORN_MIXIN = "WitcheryWornPoppetMixin";
 
+    static final String VAMPIRIC_MIXIN = "WitcheryVampiricPoppetMixin";
+
+    static final String CURSE_MIXIN = "WitcheryCursedArmorPoppetMixin";
+
     static final String LEVELS_MIXIN = "WitcheryVampireLevelsMixin";
 
     /** Where the classes come from: the game's, or a jar. */
@@ -45,13 +49,17 @@ final class WitcheryFaultsShape {
                 requireRider(classes, misfits);
                 classes.read(WitcheryFaultsContract.BROOM);
             }
-            // Worn down where it is, the last save of a worn poppet would call itself without end: both patches, or none.
-            case SAVE_MIXIN, WORN_MIXIN -> {
+            // Left where it is worn, a poppet is found again by what it does itself: the last save of the armor one and the
+            // blow of the vampiric one would call themselves without end. The three patches, or none.
+            case SAVE_MIXIN, WORN_MIXIN, VAMPIRIC_MIXIN -> {
+                method(classes.read(WitcheryFaultsContract.VAMPIRIC_POPPET), WitcheryFaultsContract.SHARE_DAMAGE, 0, misfits);
                 method(classes.read(WitcheryFaultsContract.POPPETS), WitcheryFaultsContract.WEAR_POPPET, 0, misfits);
                 ClassNode accessories = classes.read(WitcheryFaultsContract.ACCESSORIES);
                 requireCalls(accessories, WitcheryFaultsContract.CHECK_POPPET, 0, WitcheryFaultsContract.COPY, 1, misfits);
                 requireCalls(accessories, WitcheryFaultsContract.CHECK_POPPET, 0, WitcheryFaultsContract.SHRINK, 1, misfits);
             }
+            case CURSE_MIXIN -> requireCalls(classes.read(WitcheryFaultsContract.ARMOR_POPPET), WitcheryFaultsContract.CORRUPTED_SAVE, 0,
+                    WitcheryFaultsContract.HURT_EQUIPPED, 1, misfits);
             case LEVELS_MIXIN -> {
                 requireCalls(classes.read(WitcheryFaultsContract.VAMPIRE_LEVELS), WitcheryFaultsContract.STATIC_INITIALIZER,
                         Opcodes.ACC_STATIC, WitcheryFaultsContract.MAP_OF, 1, misfits);

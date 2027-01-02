@@ -20,11 +20,13 @@ public final class WitcheryFaultsMixinPlugin extends OptionalPatchPlugin {
     private static final Logger LOG = LoggerFactory.getLogger("Wildcrest Companion");
 
     private static final Map<String, String> DONE = Map.of(
+            WitcheryFaultsShape.VAMPIRIC_MIXIN, "a vampiric poppet answers once to a blow",
             WitcheryFaultsShape.MANDRAKE_MIXIN, "a mandrake wakes on any day",
             WitcheryFaultsShape.RIDER_MIXIN, "crouching no longer throws the rider off a broom in flight",
             WitcheryFaultsShape.HINT_MIXIN, "the broom's hint names its own key",
             WitcheryFaultsShape.SAVE_MIXIN, "the armor poppet does not save itself",
-            WitcheryFaultsShape.WORN_MIXIN, "a worn armor poppet wears down instead of vanishing",
+            WitcheryFaultsShape.WORN_MIXIN, "a worn poppet wears down instead of vanishing",
+            WitcheryFaultsShape.CURSE_MIXIN, "a cursed armor poppet names the slot of the item it damages",
             WitcheryFaultsShape.LEVELS_MIXIN, "a vampire reaches level 3");
 
     @Override

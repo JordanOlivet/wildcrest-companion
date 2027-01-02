@@ -109,16 +109,17 @@ Legendary Monuments shows part of its texts in English whatever the game's langu
 - Its settings screen, its commands, the messages of a block protected by a Sanctuary and the name of the teleport platforms' connector stay in English.
 - It applies only where Legendary Monuments keeps the shape it was written against, and writes `patched Legendary Monuments <version>: ...` to the log at launch, or a warning that says what changed.
 
-### Witchery's broom, mandrakes, armor poppet and vampires
+### Witchery's broom, mandrakes, poppets and vampires
 
-In Witchery 0.3.7 for Fabric, four things do not do what the mod means them to do.
+In Witchery 0.3.7 for Fabric, several things do not do what the mod means them to do.
 
 - A mandrake wakes on any day, not on the world's first day only.
 - Crouching in flight brings the broom down and its rider stays on it until it lands. Witchery's own key gets off at any time, and the line shown when you mount names it: X unless you changed it. The game gives X to another action too, loading a saved hotbar: if X does nothing, change one of the two in the controls.
 - On a server, a player without this mod still reads that the crouch key gets off: that now works on the ground only.
-- The armor protection poppet saves four items, worn or held, instead of one when worn.
+- A worn poppet wears down in its slot, as a held one does, instead of vanishing at its first use: the armor protection poppet saves four items, the hunger protection poppet saves from starving four times. The curse that corrupts poppets no longer takes a worn one away.
 - A vampire of level 2 reaches level 3 by Witchery's own conditions: two torn pages read, and five villagers drunk to half.
 - With Witchery alone, an armor poppet held in the hand crashed the server on its fourth save. It now breaks as an item does.
+- With Witchery alone, a cursed armor poppet crashed the server when it broke an item of its owner. The item now simply breaks.
 - Each part applies only where Witchery keeps the shape it was written against, and writes `patched Witchery <version>: ...` to the log, or a warning that says what changed.
 - Without Witchery, that part does nothing.
 

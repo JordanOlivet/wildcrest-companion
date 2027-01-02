@@ -6,6 +6,7 @@ The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress,
 
 - [~] R-15 Four faults of Witchery 0.3.7 for Fabric: the mandrake that wakes on the first day only, the rider thrown off the broom by crouching, the armor poppet used up by one save, the vampire stuck at level 2 (ADR-017, `docs/journal/2027-01-02-witchery-faults.md`; Wildcrest's R-45)
 - [~] R-16 `/reload` works again with WorldWeaver 21.0.13, Better End's library: a server owner changes a datapack without a restart (ADR-018, `docs/journal/2027-01-02-datapack-reload.md`; Wildcrest's R-46)
+- [~] R-17 Two more faults of Witchery 0.3.7 for Fabric: a worn poppet, the hunger one first, vanishes at its first use, and a cursed armor poppet can stop the server (ADR-017, `docs/journal/2027-01-02-witchery-poppets.md`)
 
 ## Not scheduled
 
