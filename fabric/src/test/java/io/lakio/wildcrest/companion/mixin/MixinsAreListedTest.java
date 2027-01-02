@@ -163,8 +163,9 @@ class MixinsAreListedTest {
             assertTrue(bytes != null, "the legendary texts' mixin configuration among the resources");
             JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
             // The server writes the messages, the dialogues and the advancements; the Arc Phone's screens exist on the client only (ADR-016).
-            assertEquals(4, configuration.getAsJsonArray("mixins").size());
-            assertEquals(3, configuration.getAsJsonArray("client").size());
+            assertEquals(JsonParser.parseString("[CobblemonDialogueTextMixin, LegendaryAdvancementsMixin, LegendaryLiteralsMixin, LegendaryUrnMixin]"),
+                    configuration.get("mixins"));
+            assertEquals(JsonParser.parseString("[LegendaryClientLiteralsMixin, LegendaryDrawnTextsMixin, LegendaryUpgradesMixin]"), configuration.get("client"));
             assertEquals("io.lakio.wildcrest.companion.legendarytexts.LegendaryTextsMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
