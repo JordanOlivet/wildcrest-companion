@@ -2,6 +2,10 @@
 
 The one ordered list of the planned work. States: `[ ]` todo, `[~]` in progress, `[x]` done and verified, `[-]` dropped (with the reason). Reasons go in `docs/journal/`.
 
+## v0.3.7
+
+- [x] R-14 The English texts of Legendary Monuments get translation keys, so the pack shows them in each player's language (ADR-016, `docs/journal/2027-01-02-legendary-texts.md`; Wildcrest's R-11, E.5); seen in the Wildcrest bench in French and in English: advancements, dialogues, the Arc Phone, the Sanctuary, an urn, six summons, two platforms linked
+
 ## Not scheduled
 
 ## Dropped
