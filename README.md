@@ -27,6 +27,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 
 - **Rare Pokémon stay ten minutes.** Cobblemon removes a wild Pokémon within three minutes when no player is within 32 blocks, a legendary just announced included. With this mod, a wild Pokémon that is shiny, legendary, mythical, an ultra beast or a paradox stays ten minutes first (ADR-015).
 
+- **Legendary Monuments in each player's language.** Legendary Monuments 8.2 writes part of its texts in English in its code: messages, dialogues, the Arc Phone's screens, advancements. With this mod each of them has a translation key, `wildcrest_companion.legendarymonuments.<the English text>`, where a number is `%s`. A text without a translation stays in English (ADR-016).
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json

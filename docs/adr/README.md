@@ -23,3 +23,4 @@ One file per structuring decision, `NNN-title.md`. This index has one line per d
 | [013](013-charms-kiln-opens.md) | Charm's kiln opens whatever mod starts first, and a shift-click on its result counts: patches that apply where they fit | 2026-12-27 | active |
 | [014](014-the-end-does-not-freeze.md) | The End does not freeze the server under C2ME: Better End's shared features place one at a time, Cobbleloots reads no block outside the world; patches that apply where they fit | 2026-12-30 | active |
 | [015](015-rare-pokemon-stay-ten-minutes.md) | A wild Pokémon that is shiny, legendary, mythical, an ultra beast or a paradox stays ten minutes before Cobblemon can remove it: a patch that applies where it fits | 2027-01-01 | active |
+| [016](016-legendary-monuments-texts.md) | Legendary Monuments' English texts get a translation key made of the text, so the pack translates them; patches that apply where they fit | 2027-01-02 | active |

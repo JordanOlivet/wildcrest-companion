@@ -36,7 +36,8 @@ class MixinsAreListedTest {
     private static final String[] CONFIGURATIONS = {"/wildcrest_companion.mixins.json", "/wildcrest_companion.starterkit.mixins.json",
             "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
             "/wildcrest_companion.mountseats.mixins.json", "/wildcrest_companion.charmkiln.mixins.json",
-            "/wildcrest_companion.endfreeze.mixins.json", "/wildcrest_companion.rarestay.mixins.json"};
+            "/wildcrest_companion.endfreeze.mixins.json", "/wildcrest_companion.rarestay.mixins.json",
+            "/wildcrest_companion.legendarytexts.mixins.json"};
 
     private static final String MIXIN = "Lorg/spongepowered/asm/mixin/Mixin;";
 
@@ -153,6 +154,18 @@ class MixinsAreListedTest {
             // The server removes the creatures, dedicated or in single player (ADR-015).
             assertTrue(configuration.getAsJsonArray("mixins").toString().contains("\"CobblemonDespawnerMixin\""));
             assertEquals("io.lakio.wildcrest.companion.rarestay.RareStayMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theLegendaryTextsMixinsOfScreensAreForTheClientOnly() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.legendarytexts.mixins.json")) {
+            assertTrue(bytes != null, "the legendary texts' mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server writes the messages, the dialogues and the advancements; the Arc Phone's screens exist on the client only (ADR-016).
+            assertEquals(4, configuration.getAsJsonArray("mixins").size());
+            assertEquals(3, configuration.getAsJsonArray("client").size());
+            assertEquals("io.lakio.wildcrest.companion.legendarytexts.LegendaryTextsMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 
