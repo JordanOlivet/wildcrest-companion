@@ -12,7 +12,7 @@ The user created the CurseForge project, made the repository public and asked fo
 ## Found
 
 - The publisher (mc-publish 3.3.1, read from its source at that tag) turns every mod under `breaks` or `conflicts` of `fabric.mod.json` into an "incompatible" relation on CurseForge. Published as it was, the mod's page would have shown CobbleTracker, the mod it is made to run with, as incompatible. An entry of `custom.mc-publish.dependencies` with the same id replaces the one read from `breaks`.
-- The publisher sends that id to CurseForge as the project's slug. A slug the store does not know is dropped and the upload tried again without the relation: no error. CobbleTracker's project, `1628706`, has the slug `cobbletracker`, the same as its mod id.
+- The publisher sends that id to CurseForge as the project's slug. A slug the store does not know is dropped and the upload tried again without the relation: no error. CobbleTracker's project has the slug `cobbletracker`, the same as its mod id.
 - The publisher skips a store whose token is empty, warns and ends green; the shared workflow skips the whole publish job when the project's id is empty. The GitHub Release is made all the same. A release with either setting missing would look published.
 - The shared build uploads `<working directory>/*/build/libs/*.jar`, the sources and javadoc jars left out, and keeps the folders after the first wildcard: the publisher finds the jar at `fabric/build/libs/wildcrest_companion-*.jar`. An artifact of `main`'s CI holds that one jar at that path.
 - The tracked files of `main` hold no machine path and no e-mail address (`git grep`), now that the repository is public.
