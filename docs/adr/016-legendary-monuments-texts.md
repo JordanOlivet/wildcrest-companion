@@ -23,7 +23,7 @@ Legendary Monuments 8.2 writes part of its texts in English in its code and its 
 ## Rejected
 
 - Changed copies of the mod's data files in a datapack: its licence forbids it, and a copy goes stale at each update.
-- A key per text, listed in this mod: about 590 texts of a closed mod to copy, and to follow by hand.
+- A key per text, listed in this mod: about 650 texts of a closed mod to copy, and to follow by hand.
 - Changing every `Component.literal` of the game: it would touch all the mods for one.
 
 ## Consequences
