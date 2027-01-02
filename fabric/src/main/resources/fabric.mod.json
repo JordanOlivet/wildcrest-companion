@@ -28,7 +28,8 @@
         "${mod_id}.endfreeze.mixins.json",
         "${mod_id}.rarestay.mixins.json",
         "${mod_id}.legendarytexts.mixins.json",
-        "${mod_id}.witcheryfaults.mixins.json"
+        "${mod_id}.witcheryfaults.mixins.json",
+        "${mod_id}.datapackreload.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
@@ -50,7 +51,8 @@
                 "betterend(optional)",
                 "cobbleloots(optional)",
                 "legendarymonuments(optional){curseforge:legendary-monuments-cobblemon}",
-                "witchery(optional){curseforge:just-another-witchery-remake}"
+                "witchery(optional){curseforge:just-another-witchery-remake}",
+                "wover(optional){curseforge:worldweaver}"
             ]
         }
     }

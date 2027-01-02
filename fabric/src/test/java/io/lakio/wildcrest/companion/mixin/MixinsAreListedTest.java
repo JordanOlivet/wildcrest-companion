@@ -37,7 +37,8 @@ class MixinsAreListedTest {
             "/wildcrest_companion.cobblemonquests.mixins.json", "/wildcrest_companion.mountmodels.mixins.json",
             "/wildcrest_companion.mountseats.mixins.json", "/wildcrest_companion.charmkiln.mixins.json",
             "/wildcrest_companion.endfreeze.mixins.json", "/wildcrest_companion.rarestay.mixins.json",
-            "/wildcrest_companion.legendarytexts.mixins.json", "/wildcrest_companion.witcheryfaults.mixins.json"};
+            "/wildcrest_companion.legendarytexts.mixins.json", "/wildcrest_companion.witcheryfaults.mixins.json",
+            "/wildcrest_companion.datapackreload.mixins.json"};
 
     private static final String MIXIN = "Lorg/spongepowered/asm/mixin/Mixin;";
 
@@ -179,6 +180,17 @@ class MixinsAreListedTest {
             assertEquals(5, configuration.getAsJsonArray("mixins").size());
             assertEquals(JsonParser.parseString("[WitcheryBroomHintMixin]"), configuration.get("client"));
             assertEquals("io.lakio.wildcrest.companion.witcheryfaults.WitcheryFaultsMixinPlugin", configuration.get("plugin").getAsString());
+        }
+    }
+
+    @Test
+    void theDatapackReloadMixinIsForBothSidesAndGoesThroughItsPlugin() throws IOException {
+        try (InputStream bytes = MixinsAreListedTest.class.getResourceAsStream("/wildcrest_companion.datapackreload.mixins.json")) {
+            assertTrue(bytes != null, "the datapack reload's mixin configuration among the resources");
+            JsonObject configuration = JsonParser.parseReader(new InputStreamReader(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            // The server loads the tags, dedicated or in single player (ADR-018).
+            assertEquals(JsonParser.parseString("[WorldWeaverBiomeTagsMixin]"), configuration.get("mixins"));
+            assertEquals("io.lakio.wildcrest.companion.datapackreload.DatapackReloadMixinPlugin", configuration.get("plugin").getAsString());
         }
     }
 

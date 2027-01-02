@@ -30,6 +30,8 @@ The Wildcrest modpack's own mod, for Minecraft 1.21.1 on Fabric.
 - **Legendary Monuments in each player's language.** Legendary Monuments 8.2 writes part of its texts in English in its code and data: messages, dialogues, the Arc Phone's screens, advancements. With this mod nearly all of them have a translation key, `wildcrest_companion.legendarymonuments.<the English text>`, where a number or the player's name is `%s` and what follows a label has its own key. A text without a translation stays in English, as do its settings screen, its commands and a few names and messages (ADR-016).
 - **Witchery's faults.** With Witchery 0.3.7 for Fabric, a mandrake wakes on any day instead of the world's first one, crouching brings the broom down and its rider stays on until it is down (in flight, Witchery's own key gets off, X by default, and the line shown on mounting now names it), the armor poppet makes its four saves, worn or held, and a vampire of level 2 reaches level 3 by Witchery's own conditions (ADR-017).
 
+- **`/reload` works with BetterEnd.** WorldWeaver 21.0.13, BetterEnd's library, makes every `/reload` fail, and the game keeps its former datapacks until the world is opened again or the server restarted. With this mod, the reload goes through (ADR-018).
+
 - **Languages mixed by family of texts.** The game stays in one language, and chosen families of text (Pokémon, dialogues, places...) are read in another. A modpack ships the rules that sort texts into families, `assets/wildcrest_companion/language_mix/families.json`, an ordered list where the first rule that fits a text gives its family:
 
   ```json
