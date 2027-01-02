@@ -26,7 +26,7 @@ public final class WitcheryFaultsMixinPlugin extends OptionalPatchPlugin {
             WitcheryFaultsShape.HINT_MIXIN, "the broom's hint names its own key",
             WitcheryFaultsShape.SAVE_MIXIN, "the armor poppet does not save itself",
             WitcheryFaultsShape.WORN_MIXIN, "a worn poppet wears down instead of vanishing",
-            WitcheryFaultsShape.CURSE_MIXIN, "a cursed armor poppet names the slot of the item it damages",
+            WitcheryFaultsShape.CURSE_MIXIN, "a cursed armor poppet spares the item it saves, and breaks another as any other breaks",
             WitcheryFaultsShape.LEVELS_MIXIN, "a vampire reaches level 3");
 
     @Override

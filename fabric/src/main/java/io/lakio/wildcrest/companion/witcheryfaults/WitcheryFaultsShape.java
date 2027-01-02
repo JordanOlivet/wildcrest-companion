@@ -58,8 +58,12 @@ final class WitcheryFaultsShape {
                 requireCalls(accessories, WitcheryFaultsContract.CHECK_POPPET, 0, WitcheryFaultsContract.COPY, 1, misfits);
                 requireCalls(accessories, WitcheryFaultsContract.CHECK_POPPET, 0, WitcheryFaultsContract.SHRINK, 1, misfits);
             }
-            case CURSE_MIXIN -> requireCalls(classes.read(WitcheryFaultsContract.ARMOR_POPPET), WitcheryFaultsContract.CORRUPTED_SAVE, 0,
-                    WitcheryFaultsContract.HURT_EQUIPPED, 1, misfits);
+            case CURSE_MIXIN -> {
+                ClassNode poppet = classes.read(WitcheryFaultsContract.ARMOR_POPPET);
+                requireCalls(poppet, WitcheryFaultsContract.CORRUPTED_SAVE, 0, WitcheryFaultsContract.IS_EMPTY, 1, misfits);
+                requireCalls(poppet, WitcheryFaultsContract.CORRUPTED_SAVE, 0, WitcheryFaultsContract.HURT_EQUIPPED, 1, misfits);
+                requireCalls(poppet, WitcheryFaultsContract.CORRUPTED_SAVE, 0, WitcheryFaultsContract.ITEM_NAME, 1, misfits);
+            }
             case LEVELS_MIXIN -> {
                 requireCalls(classes.read(WitcheryFaultsContract.VAMPIRE_LEVELS), WitcheryFaultsContract.STATIC_INITIALIZER,
                         Opcodes.ACC_STATIC, WitcheryFaultsContract.MAP_OF, 1, misfits);

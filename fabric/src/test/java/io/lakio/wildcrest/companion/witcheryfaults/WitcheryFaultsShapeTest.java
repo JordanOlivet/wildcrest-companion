@@ -119,7 +119,7 @@ class WitcheryFaultsShapeTest {
                 }
             }
             assertEquals(2, WitcheryFaultsShape.misfits(WitcheryFaultsShape.WORN_MIXIN, classes::get).size(), calls);
-            assertEquals(1, WitcheryFaultsShape.misfits(WitcheryFaultsShape.CURSE_MIXIN, classes::get).size(), calls);
+            assertEquals(3, WitcheryFaultsShape.misfits(WitcheryFaultsShape.CURSE_MIXIN, classes::get).size(), calls);
             assertEquals(1, WitcheryFaultsShape.misfits(WitcheryFaultsShape.LEVELS_MIXIN, classes::get).size(), calls);
         }
     }
@@ -151,7 +151,8 @@ class WitcheryFaultsShapeTest {
                 type(WitcheryFaultsContract.ACCESSORIES, method(0, WitcheryFaultsContract.CHECK_POPPET,
                         WitcheryFaultsContract.COPY, WitcheryFaultsContract.SHRINK)),
                 type(WitcheryFaultsContract.VAMPIRIC_POPPET, method(0, WitcheryFaultsContract.SHARE_DAMAGE)),
-                type(WitcheryFaultsContract.ARMOR_POPPET, method(0, WitcheryFaultsContract.CORRUPTED_SAVE, WitcheryFaultsContract.HURT_EQUIPPED)),
+                type(WitcheryFaultsContract.ARMOR_POPPET, method(0, WitcheryFaultsContract.CORRUPTED_SAVE,
+                        WitcheryFaultsContract.IS_EMPTY, WitcheryFaultsContract.HURT_EQUIPPED, WitcheryFaultsContract.ITEM_NAME)),
                 type(WitcheryFaultsContract.VAMPIRE_LEVELS, method(Opcodes.ACC_STATIC, WitcheryFaultsContract.STATIC_INITIALIZER,
                         WitcheryFaultsContract.MAP_OF)),
                 type(WitcheryFaultsContract.REQUIREMENT, method(0, WitcheryFaultsContract.NEW_REQUIREMENT)))) {

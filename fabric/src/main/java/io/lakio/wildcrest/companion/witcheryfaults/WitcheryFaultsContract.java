@@ -57,6 +57,12 @@ public final class WitcheryFaultsContract {
     /** What a cursed armor poppet does on a save: it damages one of its owner's items, drawn among those equipped. */
     public static final String CORRUPTED_SAVE = "onCorruptedActivate(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;)Z";
 
+    /** {@code ItemStack.isEmpty}, asked of each slot to leave it out of the draw. */
+    public static final String IS_EMPTY = "Lnet/minecraft/class_1799;method_7960()Z";
+
+    /** {@code ItemStack.getDescriptionId}, for the message to the player, asked once the item is damaged: a broken one is air. */
+    public static final String ITEM_NAME = "Lnet/minecraft/class_1799;method_7922()Ljava/lang/String;";
+
     /** {@code ItemStack.hurtAndBreak} for an equipped item: the game stops when it breaks in no slot. */
     public static final String HURT_EQUIPPED = "Lnet/minecraft/class_1799;method_7970(ILnet/minecraft/class_1309;Lnet/minecraft/class_1304;)V";
 
